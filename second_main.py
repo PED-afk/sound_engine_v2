@@ -11,7 +11,7 @@ UPDATE_INTERVAL_ERROR=UPDATE_INTERVAL/10
 def main():
     run=1
     subtitles={}
-    display=Display(size=[1000,1000],frame=True,sizable=True,name="Subtitles")
+    display=Display(size=[1000,1000],frame=True,sizable=True,name="Subtitles",screenDef={"BG":(10,10,10),"LC":(255,255,255)})
     while run==1:
         if (time.time() - UPDATE_INTERVAL / 2) % UPDATE_INTERVAL <UPDATE_INTERVAL_ERROR:
             try:
