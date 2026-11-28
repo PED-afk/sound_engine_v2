@@ -128,8 +128,11 @@ def main():
                     typedStr=typedStr[:-1]
                 elif e.key==pygame.K_RETURN:
                     soundName=matched[selectedIndex]
+                    SoundE.play(soundName)
                     subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
                     typedStr=""
+                elif e.key==pygame.K_DELETE:
+                    SoundE.stop_all()
                 elif e.key!=pygame.K_ESCAPE:
                     typedStr+=e.unicode
 
