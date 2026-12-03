@@ -66,9 +66,9 @@ DEFINITIONS_DIR = ROOTPATH / "sounds" / "playables"
 SECOND_MAIN=ROOTPATH / "second_main.py"
 
 def main():
-    save_json("D:\\Python_Projects\\sound_engine_v2\\data\\subtitles.json",{})
-    save_json("D:\\Python_Projects\\sound_engine_v2\\data\\run.json",{"run":1})
-    save_json("D:\\Python_Projects\\sound_engine_v2\\data\\u.json",{"u":UPDATE_INTERVAL})
+    save_json(ROOTPATH / "data"  / "subtitles.json",{})
+    save_json(ROOTPATH / "data"  / "run.json",{"run":1})
+    save_json(ROOTPATH / "data"  / "u.json",{"u":UPDATE_INTERVAL})
     subprocess.Popen([sys.executable, SECOND_MAIN],start_new_session=True)
 
 
@@ -102,11 +102,11 @@ def main():
             lastTime=time.time()
             subtitles=update_fadeouts(subtitles,el)
             try:
-                save_json("D:\\Python_Projects\\sound_engine_v2\\data\\subtitles.json",subtitles)
+                save_json(ROOTPATH / "data"  / "subtitles.json",subtitles)
             except Exception as e:
                 print("main can't write 1\nrace condition\n")
             try:
-                save_json("D:\\Python_Projects\\sound_engine_v2\\data\\run.json",{"run":(1 if run else 0)})
+                save_json(ROOTPATH / "data"  / "run.json",{"run":(1 if run else 0)})
             except Exception as e:
                 print("main can't write 2\nrace condition\n")
         events=display.getEvents()
@@ -139,11 +139,11 @@ def main():
     while True:
         if time.time()%UPDATE_INTERVAL<UPDATE_INTERVAL_ERROR:
             try:
-                save_json("D:\\Python_Projects\\sound_engine_v2\\data\\subtitles.json",subtitles)
+                save_json(ROOTPATH / "data"  / "subtitles.json",subtitles)
             except Exception as e:
                 print("main can't write 1\nrace condition\n")
             try:
-                save_json("D:\\Python_Projects\\sound_engine_v2\\data\\run.json",{"run":(1 if run else 0)})
+                save_json(ROOTPATH / "data"  / "run.json",{"run":(1 if run else 0)})
             except Exception as e:
                 print("main can't write 2\nrace condition\n")
             break
