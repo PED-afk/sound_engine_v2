@@ -266,7 +266,7 @@ def generate_sound(definition_path: Path, lang:str="eng"):
     loaded_sounds = []
 
     for sound in sounds:
-        source_path = resolve_path(sound["PATH"])
+        source_path = resolve_path(sound["PATH"].removeprefix("d:\\\\Python_Projects\\\\sound_engine_v2\\\\"))
 
         if not source_path.exists():
             print(f"[WARNING] Missing audio file: {source_path}")
