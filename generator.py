@@ -7,6 +7,9 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import os
+
 
 # ============================================================
 # CONFIGURATION
@@ -330,21 +333,22 @@ def generate_sound(definition_path: Path, lang:str="eng"):
 
     total_frames = int(math.ceil(total_duration * SAMPLE_RATE))
 
-    # Check whether the sound has enough time to reach END
-    travel_distance = np.linalg.norm(
-        np.asarray(end, dtype=float) - np.asarray(start, dtype=float)
-    )
-    travel_time = travel_distance / speed if speed > 0 else float("inf")
-    arrival_time = movement_delay + travel_time
-    if total_duration >= arrival_time:
-        pass
-        #print(f"[REACHED END] {name}: {end} (at {arrival_time:.2f}s)")
-    else:
-        print(
-            f"[DID NOT REACH END] {name}: "
-            f"stopped at {get_position(total_duration, start, end, speed, movement_delay).tolist()} "
-            f"(END: {end})"
+    if not orbit_mode:
+        # Check whether the sound has enough time to reach END
+        travel_distance = np.linalg.norm(
+            np.asarray(end, dtype=float) - np.asarray(start, dtype=float)
         )
+        travel_time = travel_distance / speed if speed > 0 else float("inf")
+        arrival_time = movement_delay + travel_time
+        if total_duration >= arrival_time:
+            pass
+            #print(f"[REACHED END] {name}: {end} (at {arrival_time:.2f}s)")
+        else:
+            print(
+                f"[DID NOT REACH END] {name}: "
+                f"stopped at {get_position(total_duration, start, end, speed, movement_delay).tolist()} "
+                f"(END: {end})"
+            )
 
 
 
@@ -525,15 +529,29 @@ def main(lang):
     definition_files = sorted(DEFINITIONS_DIR.glob("*.json"))
 
     #redone old files
-    definition_files += sorted(REDEFINITIONS_DIR.glob("*.json"))
+    #definition_files += sorted(REDEFINITIONS_DIR.glob("*.json"))
 
     print(f"Found {len(definition_files)} sound definitions.")
-    for definition_path in definition_files:
+    """for definition_path in definition_files:
         try:
             generate_sound(definition_path, lang)
         except Exception as e:
             print(f"[ERROR] {definition_path.name}: {e}")
-        print("")
+        print("")"""
+
+    print(os.cpu_count())
+    max_workers=min(os.cpu_count() or 4, 10)
+    print(f"Generating with {max_workers} threads...\n")
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        futures={executor.submit(generate_sound, path, lang): path for path in definition_files}
+
+        for future in as_completed(futures):
+            definition_path=futures[future]
+            try:
+                future.result()
+                print(f"[OK] {definition_path.name}")
+            except Exception as e:
+                print(f"[ERROR] {definition_path.name}: {e}")
 
     print("Finished generating playables.")
 
