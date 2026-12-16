@@ -291,11 +291,16 @@ def generate_sound(definition_path: Path, lang:str="eng"):
         wait_before = max(0.0, float(sound.get("WAIT_BEFORE", 0)))
         volume = float(sound.get("VOLUME", 1.0))
 
+        wait_for_prev = "WAIT_FOR_PREV" in sound
+        start_with_prev = "START_WITH_PREV" in sound
+
         loaded_sounds.append({
             "audio": audio,
             "times": times,
             "wait": wait,
             "wait_before": wait_before,
+            "wait_for_prev": wait_for_prev,
+            "start_with_prev": start_with_prev,
             "volume": volume,
         })
 
@@ -306,12 +311,41 @@ def generate_sound(definition_path: Path, lang:str="eng"):
     # Calculate when each subsound should play
     scheduled = []
     total_duration = 0.0
+    """for sound in loaded_sounds:
+            audio = sound["audio"]
+            sound_duration = len(audio) / SAMPLE_RATE
+    
+            play_time = sound["wait_before"]
+    
+            for repeat in range(sound["times"]):
+                scheduled.append({
+                    "audio": audio,
+                    "start_time": play_time,
+                    "volume": sound["volume"],
+                })
+    
+                total_duration = max(
+                    total_duration,
+                    play_time + sound_duration
+                )
+    
+                play_time += sound_duration + sound["wait"]"""
+    
+    previous_end_time = 0.0
+    previous_start_time = 0.0
 
     for sound in loaded_sounds:
         audio = sound["audio"]
         sound_duration = len(audio) / SAMPLE_RATE
 
-        play_time = sound["wait_before"]
+        if sound["start_with_prev"]:
+            play_time = previous_start_time
+
+        elif sound["wait_for_prev"]:
+            play_time = previous_end_time
+
+        else:
+            play_time = sound["wait_before"]
 
         for repeat in range(sound["times"]):
             scheduled.append({
@@ -326,6 +360,9 @@ def generate_sound(definition_path: Path, lang:str="eng"):
             )
 
             play_time += sound_duration + sound["wait"]
+
+        previous_start_time = (scheduled[-sound["times"]]["start_time"])
+        previous_end_time = play_time - sound["wait"]
 
     if total_duration <= 0:
         print(f"[SKIP] Empty sound: {name}")

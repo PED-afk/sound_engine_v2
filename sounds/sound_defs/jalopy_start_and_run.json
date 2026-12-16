@@ -1,0 +1,51 @@
+{
+    "NAME": "jalopy_start_run",
+    "SUBTITLE": "*car starts and drives*",
+    "SOUNDS": [
+        {
+            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_start_loop1.wav",
+            "TIMES":1,
+            "WAIT":0,
+            "WAIT_BEFORE":0,
+            "VOLUME":1,
+            "WAIT_FOR_PREV":1
+        },
+        {
+            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_first.wav",
+            "TIMES":1,
+            "WAIT":0,
+            "WAIT_BEFORE":0,
+            "VOLUME":1,
+            "WAIT_FOR_PREV":1
+        },
+        {
+            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_second.wav",
+            "TIMES":1,
+            "WAIT":0,
+            "WAIT_BEFORE":0,
+            "VOLUME":1,
+            "WAIT_FOR_PREV":1
+        },
+        {
+            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_third.wav",
+            "TIMES":1,
+            "WAIT":0,
+            "WAIT_BEFORE":0,
+            "VOLUME":1,
+            "WAIT_FOR_PREV":1
+        },
+        {
+            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_fourth_cruise_loop2.wav",
+            "TIMES":3,
+            "WAIT":0,
+            "WAIT_BEFORE":0,
+            "VOLUME":1,
+            "WAIT_FOR_PREV":1
+        }
+    ],
+    "START":[0,0],
+    "END":[0,0],
+    "SPEED":0,
+    "WAIT_BEFORE_MOVE":0.0,
+    "VOLUME":1
+}
