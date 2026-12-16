@@ -540,7 +540,9 @@ def main(lang):
         print("")"""
 
     print(os.cpu_count())
-    max_workers=min(os.cpu_count() or 4, 10)
+    MAX_WORKERS=10
+    CPU_COUNT=os.cpu_count() or 4
+    max_workers=min(CPU_COUNT, MAX_WORKERS, len(definition_files))
     print(f"Generating with {max_workers} threads...\n")
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures={executor.submit(generate_sound, path, lang): path for path in definition_files}
