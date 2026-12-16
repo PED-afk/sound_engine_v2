@@ -518,7 +518,7 @@ def generate_sound(definition_path: Path, lang:str="eng"):
 # MAIN
 # ============================================================
 
-def main(lang):
+def main(lang:str,justNew:bool=True):
     PLAYABLES_DIR.mkdir(parents=True, exist_ok=True)
 
     if not DEFINITIONS_DIR.exists():
@@ -529,7 +529,8 @@ def main(lang):
     definition_files = sorted(DEFINITIONS_DIR.glob("*.json"))
 
     #redone old files
-    #definition_files += sorted(REDEFINITIONS_DIR.glob("*.json"))
+    if not justNew:
+        definition_files += sorted(REDEFINITIONS_DIR.glob("*.json"))
 
     print(f"Found {len(definition_files)} sound definitions.")
     """for definition_path in definition_files:
@@ -560,11 +561,11 @@ def main(lang):
 
 if __name__ == "__main__":
     doEng=True
-    #doEng=False
+    justNew=True
     if doEng:
-        main(lang="eng")
+        main(lang="eng",justNew=justNew)
     else:
-        main(lang="hun")
+        main(lang="hun",justNew=justNew)
 
 
 
