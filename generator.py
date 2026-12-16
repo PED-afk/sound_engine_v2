@@ -561,7 +561,7 @@ def main(lang:str,justNew:bool=True):
 
 if __name__ == "__main__":
     doEng=True
-    justNew=True
+    justNew=(True if input("Gen just new sound definitions (Y/n): ").lower()=="y" else False)
     if doEng:
         main(lang="eng",justNew=justNew)
     else:
