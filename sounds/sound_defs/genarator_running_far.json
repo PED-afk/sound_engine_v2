@@ -4,7 +4,7 @@
     "SOUNDS": [
         {
             "PATH":"sounds\\UNI\\machines\\generator\\generator_ambience_loop1.wav",
-            "TIMES":1,
+            "TIMES":5,
             "WAIT":0,
             "WAIT_BEFORE":0,
             "VOLUME":1
