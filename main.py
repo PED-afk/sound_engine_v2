@@ -86,6 +86,10 @@ def main():
         soundPaths[sn]=sounds[sn]["PATH"]
     SoundE=Sound(soundPaths)
     del soundPaths
+
+    SoundE.listAudioDevices()
+    SoundE.testDevice=int(input("Choose a device to use for the quick listen feature. (the number of the device): "))
+    rShiftLock=False
     
     typedStr=""
 
@@ -115,26 +119,36 @@ def main():
             #print(events)
         for e in events:
             if e.type==pygame.KEYDOWN:
-                if e.key==pygame.K_UP:
+                if e.key==pygame.K_UP: #scroll up
                     selectedIndex+=1
                     if selectedIndex>len(matched)-1:
                         selectedIndex=0
-                if e.key==pygame.K_DOWN:
+                if e.key==pygame.K_DOWN: #scroll down
                     selectedIndex-=1
                     if selectedIndex<0:
                         selectedIndex=len(matched)-1
                 
-                elif e.key==pygame.K_BACKSPACE:
+                elif e.key==pygame.K_BACKSPACE: #delete key
                     typedStr=typedStr[:-1]
-                elif e.key==pygame.K_RETURN:
+                elif e.key==pygame.K_RETURN: #send and play sound
                     soundName=matched[selectedIndex]
-                    SoundE.play(soundName)
-                    subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
-                    typedStr=""
-                elif e.key==pygame.K_DELETE:
+                    if soundName:
+                        SoundE.play(soundName)
+                        subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
+                        typedStr=""
+                elif e.key==pygame.K_DELETE: #stop all sound
                     SoundE.stop_all()
-                elif e.key!=pygame.K_ESCAPE:
+                elif e.key==pygame.K_RSHIFT: #test sound
+                    if not rShiftLock:
+                        rShiftLock=True
+                        soundName=matched[selectedIndex]
+                        if soundName:
+                            SoundE.play(soundName,SoundE.testDevice)
+                elif e.key!=pygame.K_ESCAPE: #if not esc add character to search
                     typedStr+=e.unicode
+            elif e.type==pygame.KEYUP:
+                if e.key==pygame.K_RSHIFT:
+                    rShiftLock=False
 
     while True:
         if time.time()%UPDATE_INTERVAL<UPDATE_INTERVAL_ERROR:
