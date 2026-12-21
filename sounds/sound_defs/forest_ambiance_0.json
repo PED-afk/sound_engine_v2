@@ -1,0 +1,75 @@
+{
+    "NAME": "amb_forest_0",
+    "SUBTITLE": "*Forest sounds*",
+    "SOUNDS": [
+        {
+            "PATH":"sounds\\UNI\\creatures\\crow\\speak\\crow2.wav",
+            "TIMES":20,
+            "WAIT":54,
+            "WAIT_BEFORE":4,
+            "VOLUME":1
+        },
+        {
+            "PATH":"sounds\\UNI\\creatures\\crow\\speak\\crow3.wav",
+            "TIMES":20,
+            "WAIT":120,
+            "WAIT_BEFORE":31,
+            "VOLUME":1
+        },
+        {
+            "PATH":"sounds\\UNI\\creatures\\crow\\speak\\idle1.wav",
+            "TIMES":20,
+            "WAIT":68,
+            "WAIT_BEFORE":56,
+            "VOLUME":1
+        },
+        {
+            "PATH":"sounds\\UNI\\creatures\\crow\\speak\\idle2.wav",
+            "TIMES":20,
+            "WAIT":101,
+            "WAIT_BEFORE":101,
+            "VOLUME":1
+        },
+        {
+            "PATH":"sounds\\UNI\\creatures\\crow\\speak\\idle3.wav",
+            "TIMES":20,
+            "WAIT":153,
+            "WAIT_BEFORE":0,
+            "VOLUME":1
+        },
+        {
+            "PATH":"sounds\\UNI\\creatures\\crow\\loud\\alert1.wav",
+            "TIMES":20,
+            "WAIT":49,
+            "WAIT_BEFORE":12,
+            "VOLUME":1
+        },
+        {
+            "PATH":"sounds\\UNI\\creatures\\crow\\flap2.wav",
+            "TIMES":20,
+            "WAIT":61,
+            "WAIT_BEFORE":14,
+            "VOLUME":1
+        },
+
+
+        {
+            "PATH":"sounds\\UNI\\creatures\\flies\\flies3.wav",
+            "TIMES":20,
+            "WAIT":251,
+            "WAIT_BEFORE":120,
+            "VOLUME":1
+        },
+        {
+            "PATH":"sounds\\UNI\\creatures\\flies\\flies4.wav",
+            "TIMES":20,
+            "WAIT":187,
+            "WAIT_BEFORE":83,
+            "VOLUME":1
+        }
+    ],
+    "DIST":50,
+    "SPEED": 30,
+    "WAIT_BEFORE_MOVE":0.0,
+    "VOLUME":1
+}

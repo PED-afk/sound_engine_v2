@@ -21,7 +21,7 @@ class Display:
     def getEvents(self):
         return self.__pygameEvents
 
-    def tick(self,texts,boldFirst:bool=False):
+    def tick(self,stuff:dict,boldFirst:bool=False):
         self.__pygameEvents=pygame.event.get()
         for e in self.__pygameEvents:
             if e.type == QUIT:
@@ -29,48 +29,59 @@ class Display:
             if e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
                 return False
 
-        self.__drawScreen(texts,boldFirst)
+        self.__drawScreen(stuff,boldFirst)
         pygame.display.update()
         return True
 
     
-    def __drawScreen(self,text,boldFirst:bool=False):
+    def __drawScreen(self,stuff,boldFirst:bool=False):
+        def listView(text):
+            line_height=font.get_linesize()
+            screen_width, screen_height=self.__screen.get_size()
+            y=screen_height-line_height
+            alphas=[]
+            if isinstance(text,dict):
+                alphas=list(text.values())
+                text=list(text.keys())
+            else:
+                for i in text:
+                    alphas.append(1.0)
+            
+            for i in range(len(text)):
+                line=text[i]
+                if y < 0:
+                    break
+    
+                if i==1 and boldFirst:
+                    rendered_text=font_bold.render(str(line), True, self.__letterColor)
+                else:
+                    rendered_text=font.render(str(line), True, self.__letterColor)
+                rendered_text.set_alpha(int(min(1.0,alphas[i]) * 255))
+                self.__screen.blit(rendered_text, (self.__margins[0], y-self.__margins[0]))
+                y-=line_height
+
+        def presets(d:dict):
+            """d format: {"NAME":"Train","SOUNDS":()}"""
+            print(d)
+            line_height=font.get_linesize()
+            screen_width, screen_height=self.__screen.get_size()
+            y=line_height
+            x=screen_width-len(max(d["SOUNDS"], key=len))*line_height
+            for i in range(len(d["SOUNDS"])):
+                if i>8:
+                    break
+                rendered_text=font.render(str(f"[{i+1}]"+d["SOUNDS"][i]), True, self.__letterColor)
+                self.__screen.blit(rendered_text, (x-self.__margins[0], y+self.__margins[0]))
+                y+=line_height*1
+        
         self.__screen.fill(self.__BGColor)
 
-        font = pygame.font.Font(None, 30)
-        font_bold = pygame.font.Font(None, 30)
+        font=pygame.font.Font(None, 30)
+        font_bold=pygame.font.Font(None, 30)
         font_bold.set_bold(True)
-
-        line_height = font.get_linesize()
-
-        screen_width, screen_height = self.__screen.get_size()
-
-        # Start at the bottom of the screen
-        y = screen_height - line_height
-
-        alphas=[]
-        if isinstance(text,dict):
-            alphas=list(text.values())
-            text=list(text.keys())
-        else:
-            for i in text:
-                alphas.append(1.0)
         
-        for i in range(len(text)):
-            line=text[i]
-            if y < 0:
-                break
-
-            if i==1 and boldFirst:
-                rendered_text = font_bold.render(str(line), True, self.__letterColor)
-            else:
-                rendered_text = font.render(str(line), True, self.__letterColor)
-
-            # Set transparency (0 = invisible, 255 = fully visible)
-            rendered_text.set_alpha(int(min(1.0,alphas[i]) * 255))
-
-            # Draw from the left edge
-            self.__screen.blit(rendered_text, (self.__margins[0], y-self.__margins[0]))
-
-            # Move upwards
-            y -= line_height
+        for key,sub in stuff.items():
+            if key=="O": #original list
+                listView(sub)
+            if key=="P": #presets
+                presets(sub)

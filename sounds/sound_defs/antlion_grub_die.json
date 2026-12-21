@@ -1,0 +1,26 @@
+{
+    "NAME": "antlion_grub_die",
+    "SUBTITLE": "*Antlion grub dies*",
+    "SOUNDS": [
+        {
+            "PATH":"sounds\\UNI\\creatures\\antlions\\grub\\agrub_squish3.wav",
+            "TIMES":0,
+            "WAIT":0,
+            "WAIT_BEFORE":0,
+            "VOLUME":1
+        },
+        {
+            "PATH":"sounds\\UNI\\creatures\\antlions\\grub\\agrub_die1.wav",
+            "TIMES":0,
+            "WAIT":0,
+            "WAIT_BEFORE":0,
+            "VOLUME":1,
+            "WAIT_FOR_PREV":1
+        }
+    ],
+    "START":[0,0],
+    "END":[0,0],
+    "SPEED":0,
+    "WAIT_BEFORE_MOVE":0.0,
+    "VOLUME":1
+}

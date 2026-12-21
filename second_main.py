@@ -11,6 +11,7 @@ UPDATE_INTERVAL=load_json(ROOTPATH / "data"  / "u.json")["u"]
 UPDATE_INTERVAL_ERROR=UPDATE_INTERVAL/10
 
 def main():
+    return
     run=1
     subtitles={}
     display=Display(size=[1000,1000],frame=True,sizable=True,name="Subtitles",screenDef={"BG":(10,10,10),"LC":(255,255,255)})
@@ -24,7 +25,7 @@ def main():
                 run=load_json(ROOTPATH / "data"  / "run.json")["run"]
             except Exception as e:
                 print("second can't read 2\nrace condition\n")
-        display.tick(subtitles)
+        display.tick({"O":subtitles})
 
 
 if __name__ == "__main__":

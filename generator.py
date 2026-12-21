@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 import math
+import time
+import random
 
 import numpy as np
 import soundfile as sf
@@ -539,6 +541,7 @@ def generate_sound(definition_path: Path, lang:str="eng"):
         "NAME": name,
         "PATH": str(output_path),
         "SUBTITLE": subtitle,
+        "LENGTH": float(total_duration),
     }
 
     metadata_path = PLAYABLES_DIR / f"{name}.json"
@@ -577,6 +580,7 @@ def main(lang:str,justNew:bool=True):
             print(f"[ERROR] {definition_path.name}: {e}")
         print("")"""
 
+    print("CPU count: ",end="")
     print(os.cpu_count())
     MAX_WORKERS=10
     CPU_COUNT=os.cpu_count() or 4
@@ -599,10 +603,22 @@ def main(lang:str,justNew:bool=True):
 if __name__ == "__main__":
     doEng=True
     justNew=(True if input("Gen just new sound definitions (Y/n): ").lower()=="y" else False)
+    startTime=time.time()
     if doEng:
         main(lang="eng",justNew=justNew)
     else:
         main(lang="hun",justNew=justNew)
+    elapsed=time.time()-startTime
+    if elapsed<60:
+        dis=elapsed
+        me="s"
+    elif elapsed/60<60:
+        dis=elapsed/60
+        me="min"
+    else:
+        dis=elapsed/60/60
+        me="h"
+    print(f"Generation time: {dis} {me}")
 
 
 
