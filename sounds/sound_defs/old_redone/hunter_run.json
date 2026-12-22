@@ -3,21 +3,21 @@
     "SUBTITLE": "*Hunter runs*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\ministrider_footstep5.wav",
+            "PATH": "sounds\\UNI\\creatures\\hunter\\ministrider_footstep5.wav",
             "TIMES": 8,
             "WAIT": 0,
             "WAIT_BEFORE": 0,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\ministrider_footstep5.wav",
+            "PATH": "sounds\\UNI\\creatures\\hunter\\ministrider_footstep5.wav",
             "TIMES": 8,
             "WAIT": 0,
             "WAIT_BEFORE": 0.3,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\ministrider_footstep2.wav",
+            "PATH": "sounds\\UNI\\creatures\\hunter\\ministrider_footstep2.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 4.75,

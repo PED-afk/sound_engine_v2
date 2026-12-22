@@ -3,21 +3,21 @@
     "SUBTITLE": "*Strider walking*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\strider_step1.wav",
+            "PATH": "sounds\\UNI\\creatures\\strider\\step\\strider_step1.wav",
             "TIMES": 6,
             "WAIT": 2.8,
             "WAIT_BEFORE": 0,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\strider_step4.wav",
+            "PATH": "sounds\\UNI\\creatures\\strider\\step\\strider_step4.wav",
             "TIMES": 6,
             "WAIT": 2.8,
             "WAIT_BEFORE": 1,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\strider_step6.wav",
+            "PATH": "sounds\\UNI\\creatures\\strider\\step\\strider_step6.wav",
             "TIMES": 6,
             "WAIT": 2.8,
             "WAIT_BEFORE": 2,

@@ -45,21 +45,29 @@ def formatedCurTime():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 def getPrintColor(logType:str)->str:
-    if logType in ["warning","error"]:
+    if logType in ["error"]:
         return Colors.RED
+    elif logType in ["warning"]:
+        return Colors.LIGHT_RED
     elif logType in ["debug"]:
         return Colors.YELLOW
     elif logType=="debug2":
         return Colors.BROWN
     elif logType=="log":
         return Colors.CYAN
+    elif logType=="log2":
+        return Colors.CYAN
     elif logType in ["info"]:
         return Colors.BLUE
+    elif logType in ["info_ext"]:
+        return Colors.BLACK
     return ""
 
 def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1):
     """
     """
+    if logType not in ["error","log2"]:
+        return
     extra=getPrintColor(logType)
     extra+=Colors.BOLD
     fromFunction=""

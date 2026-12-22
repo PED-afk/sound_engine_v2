@@ -3,14 +3,14 @@
     "SUBTITLE": "*Manhack flies*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\mh_engine_loop1.wav",
+            "PATH": "sounds\\UNI\\machines\\manhack\\mh_engine_loop1.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\mh_blade_loop1.wav",
+            "PATH": "sounds\\UNI\\machines\\manhack\\mh_blade_loop1.wav",
             "TIMES": 5,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

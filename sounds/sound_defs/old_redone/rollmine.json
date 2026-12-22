@@ -3,14 +3,14 @@
     "SUBTITLE": "*Rollmine rolls*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\rmine_moveslow_loop1.wav",
+            "PATH": "sounds\\UNI\\machines\\rollmine\\rmine_moveslow_loop1.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\rmine_blip1.wav",
+            "PATH": "sounds\\UNI\\machines\\rollmine\\rmine_blip1.wav",
             "TIMES": 4,
             "WAIT": 1,
             "WAIT_BEFORE": 0,

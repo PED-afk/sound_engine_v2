@@ -3,14 +3,14 @@
     "SUBTITLE": "*Rocket fired and flies*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\rocketfire1.wav",
+            "PATH": "sounds\\UNI\\weapons\\rocket\\rocketfire1.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\rocket1.wav",
+            "PATH": "sounds\\UNI\\weapons\\rocket\\rocket1.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0.5,

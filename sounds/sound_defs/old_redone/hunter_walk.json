@@ -3,7 +3,7 @@
     "SUBTITLE": "*Hunter walks*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\ministrider_footstep5.wav",
+            "PATH": "sounds\\UNI\\creatures\\hunter\\ministrider_footstep5.wav",
             "TIMES": 6,
             "WAIT": 0.05,
             "WAIT_BEFORE": 0,

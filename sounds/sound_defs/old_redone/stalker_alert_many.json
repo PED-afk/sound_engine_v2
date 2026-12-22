@@ -3,21 +3,21 @@
     "SUBTITLE": "*Many stalker screams*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\stalker_scream3.wav",
+            "PATH": "sounds\\UNI\\creatures\\stalker\\scream\\stalker_scream3.wav",
             "TIMES": 3,
             "WAIT": 2,
             "WAIT_BEFORE": 1,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\stalker_scream4.wav",
+            "PATH": "sounds\\UNI\\creatures\\stalker\\scream\\stalker_scream4.wav",
             "TIMES": 0,
             "WAIT": 2,
             "WAIT_BEFORE": 1,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\stalker_scream4.wav",
+            "PATH": "sounds\\UNI\\creatures\\stalker\\scream\\stalker_scream4.wav",
             "TIMES": 3,
             "WAIT": 1,
             "WAIT_BEFORE": 0,

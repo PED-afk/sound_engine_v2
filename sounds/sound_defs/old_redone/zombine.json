@@ -3,7 +3,7 @@
     "SUBTITLE": "*Zombine speaking*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\zombine_alert2.wav",
+            "PATH": "sounds\\UNI\\creatures\\zombies\\zombine\\zombine_alert2.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

@@ -3,14 +3,14 @@
     "SUBTITLE": "*Turret scanning*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\deploy.wav",
+            "PATH": "sounds\\UNI\\machines\\turret\\deploy.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\retract.wav",
+            "PATH": "sounds\\UNI\\machines\\turret\\retract.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0.6,

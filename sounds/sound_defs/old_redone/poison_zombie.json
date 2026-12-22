@@ -3,7 +3,7 @@
     "SUBTITLE": "*Poison zombie hurt*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\pz_pain3.wav",
+            "PATH": "sounds\\UNI\\creatures\\zombies\\poison\\pz_pain3.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

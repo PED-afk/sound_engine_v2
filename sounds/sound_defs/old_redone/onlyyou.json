@@ -3,7 +3,7 @@
     "SUBTITLE": "Were you the only ones on that train?",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\eng\\cit_fence_onlyones.wav",
+            "PATH": "sounds\\eng\\cit_fence_onlyones.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

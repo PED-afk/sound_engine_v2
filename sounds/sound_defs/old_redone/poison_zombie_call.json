@@ -3,7 +3,7 @@
     "SUBTITLE": "*Poison zombie calls*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\pz_call1.wav",
+            "PATH": "sounds\\UNI\\creatures\\zombies\\poison\\pz_call1.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

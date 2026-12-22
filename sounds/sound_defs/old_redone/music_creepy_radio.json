@@ -3,7 +3,7 @@
     "SUBTITLE": "*Eerie trumpet solo from radio*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\music\\radio1.mp3",
+            "PATH": "sounds\\UNI\\music\\radio1.mp3",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

@@ -3,7 +3,7 @@
     "SUBTITLE": "*Fast zombie screams*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\fz_scream1.wav",
+            "PATH": "sounds\\UNI\\creatures\\zombies\\fast\\fz_scream1.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

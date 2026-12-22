@@ -332,7 +332,7 @@ def generate_sound(definition_path: Path, lang:str="eng"):
         })
 
     if not loaded_sounds:
-        printLog("warning",f"No valid sounds in {definition_path.name}")
+        printLog("error",f"No valid sounds in {definition_path.name}")
         return
 
     # Calculate when each subsound should play. For folder sources, choose and
@@ -362,7 +362,7 @@ def generate_sound(definition_path: Path, lang:str="eng"):
             try:
                 audio = load_audio(selected_path)
             except Exception as exc:
-                print(f"[WARNING] Could not load {selected_path}: {exc}")
+                printLog("error",f"Could not load {selected_path}: {exc}")
                 continue
 
             sound_duration = len(audio) / SAMPLE_RATE
@@ -396,7 +396,7 @@ def generate_sound(definition_path: Path, lang:str="eng"):
             pass
             #print(f"[REACHED END] {name}: {end} (at {arrival_time:.2f}s)")
         else:
-            printLog("info",f"{name} did not reach end point:")
+            printLog("warning",f"{name} did not reach end point:")
             printLog("info_ext",f"Stopped at: {get_position(total_duration, start, end, speed, movement_delay).tolist()}")
             printLog("info_ext",f"Should have ended at: {end}")
 
@@ -584,7 +584,7 @@ if __name__ == "__main__":
         dis=elapsed/60/60
         me="h"
     print("")
-    printLog("info",f"Generation time: {dis} {me}")
+    printLog("log2",f"Generation time: {dis} {me}")
     print("")
 
 

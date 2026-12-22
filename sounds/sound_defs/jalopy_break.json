@@ -3,14 +3,14 @@
     "SUBTITLE": "*car skids while breaking*",
     "SOUNDS": [
         {
-            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_fourth_cruise_loop2.wav",
+            "PATH":"sounds\\UNI\\machines\\vehicles\\junker\\jnk_fourth_cruise_loop2.wav",
             "TIMES":1,
             "WAIT":0,
             "WAIT_BEFORE":0,
             "VOLUME":1
         },
         {
-            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_throttle_off_fast_loop1.wav",
+            "PATH":"sounds\\UNI\\machines\\vehicles\\junker\\jnk_throttle_off_fast_loop1.wav",
             "TIMES":1,
             "WAIT":0,
             "WAIT_BEFORE":0,
@@ -18,7 +18,7 @@
             "WAIT_FOR_PREV":1
         },
         {
-            "PATH":"sounds\\UNI\\vehicles\\junker\\skid_normalfriction_nostartdelay.wav",
+            "PATH":"sounds\\UNI\\machines\\vehicles\\junker\\skid_normalfriction_nostartdelay.wav",
             "TIMES":1,
             "WAIT":0,
             "WAIT_BEFORE":0,

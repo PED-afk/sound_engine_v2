@@ -3,7 +3,7 @@
     "SUBTITLE": "*car starts and drives*",
     "SOUNDS": [
         {
-            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_start_loop1.wav",
+            "PATH":"sounds\\UNI\\machines\\vehicles\\junker\\jnk_start_loop1.wav",
             "TIMES":1,
             "WAIT":0,
             "WAIT_BEFORE":0,
@@ -11,7 +11,7 @@
             "WAIT_FOR_PREV":1
         },
         {
-            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_first.wav",
+            "PATH":"sounds\\UNI\\machines\\vehicles\\junker\\jnk_first.wav",
             "TIMES":1,
             "WAIT":0,
             "WAIT_BEFORE":0,
@@ -19,7 +19,7 @@
             "WAIT_FOR_PREV":1
         },
         {
-            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_second.wav",
+            "PATH":"sounds\\UNI\\machines\\vehicles\\junker\\jnk_second.wav",
             "TIMES":1,
             "WAIT":0,
             "WAIT_BEFORE":0,
@@ -27,7 +27,7 @@
             "WAIT_FOR_PREV":1
         },
         {
-            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_third.wav",
+            "PATH":"sounds\\UNI\\machines\\vehicles\\junker\\jnk_third.wav",
             "TIMES":1,
             "WAIT":0,
             "WAIT_BEFORE":0,
@@ -35,7 +35,7 @@
             "WAIT_FOR_PREV":1
         },
         {
-            "PATH":"sounds\\UNI\\vehicles\\junker\\jnk_fourth_cruise_loop2.wav",
+            "PATH":"sounds\\UNI\\machines\\vehicles\\junker\\jnk_fourth_cruise_loop2.wav",
             "TIMES":3,
             "WAIT":0,
             "WAIT_BEFORE":0,

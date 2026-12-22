@@ -3,7 +3,7 @@
     "SUBTITLE": "*Hunter alerts*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\alert2.wav",
+            "PATH": "sounds\\UNI\\creatures\\hunter\\alert2.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

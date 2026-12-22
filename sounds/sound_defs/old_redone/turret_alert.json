@@ -3,28 +3,28 @@
     "SUBTITLE": "*Turret sees target*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\alert.wav",
+            "PATH": "sounds\\UNI\\machines\\turret\\alert.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\alert.wav",
+            "PATH": "sounds\\UNI\\machines\\turret\\alert.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0.2,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\alert.wav",
+            "PATH": "sounds\\UNI\\machines\\turret\\alert.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0.4,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\alert.wav",
+            "PATH": "sounds\\UNI\\machines\\turret\\alert.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0.6,

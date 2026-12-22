@@ -3,14 +3,14 @@
     "SUBTITLE": "*Sniper rifle fires*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\echo1.wav",
+            "PATH": "sounds\\UNI\\weapons\\echo1.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,
             "VOLUME": 1.0
         },
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\bulletltor09.wav",
+            "PATH": "sounds\\UNI\\weapons\\bulletltor09.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0.1,
@@ -25,7 +25,7 @@
         50,
         -75
     ],
-    "SPEED": 140,
+    "SPEED": 160,
     "WAIT_BEFORE_MOVE": 0.1,
     "VOLUME": 1.0
 }

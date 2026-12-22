@@ -3,7 +3,7 @@
     "SUBTITLE": "*Fast headcrab squeeks*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\idle3.wav",
+            "PATH": "sounds\\UNI\\creatures\\headcrabs\\fast\\idle3.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

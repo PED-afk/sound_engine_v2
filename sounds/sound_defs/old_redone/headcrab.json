@@ -3,7 +3,7 @@
     "SUBTITLE": "*Headcrab gargles*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\alert1.wav",
+            "PATH": "sounds\\UNI\\creatures\\headcrabs\\normal\\alert1.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

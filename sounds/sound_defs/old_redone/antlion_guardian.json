@@ -3,7 +3,7 @@
     "SUBTITLE": "*Antlion guardian groands*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\angry3.wav",
+            "PATH": "sounds\\UNI\\creatures\\antlions\\guard\\angry3.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

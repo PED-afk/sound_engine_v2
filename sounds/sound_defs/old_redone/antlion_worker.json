@@ -3,7 +3,7 @@
     "SUBTITLE": "*Antlion worker screams*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\antlion_preburst_scream2.wav",
+            "PATH": "sounds\\UNI\\creatures\\antlions\\worker\\antlion_preburst_scream2.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

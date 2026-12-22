@@ -3,7 +3,7 @@
     "SUBTITLE": "*Alarm*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\apc_alarm_pass1.wav",
+            "PATH": "sounds\\UNI\\machines\\vehicles\\apc\\apc_alarm_pass1.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,
