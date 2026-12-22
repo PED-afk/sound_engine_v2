@@ -3,14 +3,14 @@
     "SUBTITLE": "*Antlion grub dies*",
     "SOUNDS": [
         {
-            "PATH":"sounds\\UNI\\creatures\\antlions\\grub\\agrub_squish3.wav",
+            "PATH":"sounds\\UNI\\creatures\\antlions\\grub\\squish\\",
             "TIMES":0,
             "WAIT":0,
             "WAIT_BEFORE":0,
             "VOLUME":1
         },
         {
-            "PATH":"sounds\\UNI\\creatures\\antlions\\grub\\agrub_die1.wav",
+            "PATH":"sounds\\UNI\\creatures\\antlions\\grub\\die\\",
             "TIMES":0,
             "WAIT":0,
             "WAIT_BEFORE":0,

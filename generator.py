@@ -601,6 +601,8 @@ def main(lang:str,justNew:bool=True):
 
 
 if __name__ == "__main__":
+    print("Run the generator v2 not this")
+    exit()
     doEng=True
     justNew=(True if input("Gen just new sound definitions (Y/n): ").lower()=="y" else False)
     startTime=time.time()

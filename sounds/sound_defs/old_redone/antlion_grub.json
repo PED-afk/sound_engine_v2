@@ -3,7 +3,7 @@
     "SUBTITLE": "*Antlion grub squeaks*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\agrub_stimulated3.wav",
+            "PATH": "sounds\\UNI\\creatures\\antlions\\grub\\idle\\agrub_stimulated3.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,
