@@ -1,13 +1,13 @@
 #use the jsons in playables to make the sound selector
 #when adding new sounds generate them with generator.py
 
-from classes.display import Display
-from classes.sound import Sound
-from json_manipulator import save_json, load_json
 import time
 import pygame
 from pathlib import Path
 import math
+
+import subprocess
+import sys
 
 import os
 #hide pygame message and warning for out of date package
@@ -15,8 +15,9 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "1"
 import warnings
 warnings.filterwarnings("ignore", category=UserWarning, module="pygame.pkgdata")
 
-import subprocess
-import sys
+from classes.display import Display
+from classes.sound import Sound
+from json_manipulator import save_json, load_json
 
 def find_matching_indexes(sounds:list[str], query:str) -> list:
     """
@@ -39,7 +40,8 @@ def load_json_files(folder_path) -> dict:
 
         result[data["NAME"]]={
             "PATH": data["PATH"],
-            "SUBTITLE": data["SUBTITLE"]
+            "SUBTITLE": data["SUBTITLE"],
+            "LENGTH": data["LENGTH"]
         }
     return result
 
@@ -53,41 +55,67 @@ def update_fadeouts(subt: dict, el:float) -> dict:
 
     new_subt={}
     for text, alp in subt.items():
+        break
         new_alpha=get_new_value(alp,el)
         if new_alpha > 0.0:
             new_subt[text]=new_alpha
+        else:
+            new_subt[text]=0.0
+    
+    new_subt={}
+    for text, alp in subt.items():
+        new_alpha=alp-FADE_SPEED
+        if new_alpha>0.0:
+            new_subt[text]=new_alpha
+        else:
+            new_subt[text]=0.0
     return new_subt
+
+UPDATE_INTERVAL=0.1
+UPDATE_INTERVAL=1/60
+UPDATE_INTERVAL_ERROR=UPDATE_INTERVAL/10
 
 
 FADE_START_TIME=10
 FADE_TIME=5
 FADE_START_VAL=1.1
 
-UPDATE_INTERVAL=0.1
-UPDATE_INTERVAL=1/60
-UPDATE_INTERVAL_ERROR=UPDATE_INTERVAL/10
+FADE_SPEED=UPDATE_INTERVAL/FADE_TIME
+
+
 
 ROOTPATH = Path(__file__).resolve().parent
 DEFINITIONS_DIR = ROOTPATH / "sounds" / "playables"
 SECOND_MAIN=ROOTPATH / "second_main.py"
 
 PRESETS={
-    "1":{"NAME":"Train","SOUNDS":("train_horn_far","train_horn_close","train_bell","train_passing","train_above")},
-    "2":{"NAME":"Generator","SOUNDS":("generator_far","generator_mid","generator_close","trap_activate","trap_deactivate")},
-    "3":{"NAME":"Antlion boss 1","SOUNDS":("cave_alarm_A1","cave_alarm_A2","cave_alarm_A3","cave_alarm_B1","cave_alarm_B2","cave_alarm_B3","cave_alarm_C1","cave_alarm_C2","cave_alarm_C3")},
-    "4":{"NAME":"Antlion boss 2","SOUNDS":("cave_alarm_D1","cave_alarm_D2","cave_alarm_D3",)},
-    "5":{"NAME":"Antlion nest","SOUNDS":("amb_antlion_nest","antlion_guardian","antlion_worker","antlion","antlion_grub","antlion_grub_die")},
-    "6":{"NAME":"Ambiances","SOUNDS":("amb_forest_0","amb_antlion_nest_0")},
-    "7":{"NAME":"","SOUNDS":()},
-    "8":{"NAME":"","SOUNDS":()},
-    "9":{"NAME":"","SOUNDS":()}
+    1:{"NAME":"Train","SOUNDS":("train_horn_far","train_horn_close","train_bell","train_passing","train_above")},
+    2:{"NAME":"Generator","SOUNDS":("generator_far","generator_mid","generator_close","trap_activate","trap_deactivate")},
+    3:{"NAME":"Antlion boss 1","SOUNDS":("cave_alarm_A1","cave_alarm_A2","cave_alarm_A3","cave_alarm_B1","cave_alarm_B2","cave_alarm_B3","cave_alarm_C1","cave_alarm_C2","cave_alarm_C3")},
+    4:{"NAME":"Antlion boss 2","SOUNDS":("cave_alarm_D1","cave_alarm_D2","cave_alarm_D3",)},
+    5:{"NAME":"Antlion nest","SOUNDS":("amb_antlion_nest","antlion_guardian","antlion_worker","antlion","antlion_grub","antlion_grub_die")},
+    6:{"NAME":"Ambiances","SOUNDS":("amb_forest_0","amb_antlion_nest_0","amb_cave_0")},
+    7:{"NAME":"","SOUNDS":()},
+    8:{"NAME":"","SOUNDS":()},
+    9:{"NAME":"","SOUNDS":()}
 }
 a=[]
 for i in PRESETS:
     a.append(PRESETS[i]["NAME"])
-PRESETS.update({"0":{"NAME":"","SOUNDS":tuple(a)}})
+PRESETS.update({0:{"NAME":"","SOUNDS":tuple(a)}})
 
 def main():
+    def presetManip(id:int):
+        nonlocal activePreset, subtitles
+        if activePreset!=0:
+            soundName=PRESETS[activePreset]["SOUNDS"][id-1]
+            if soundName:
+                SoundE.play(soundName)
+                fade=FADE_START_VAL
+                fade=sounds[soundName]["LENGTH"]+FADE_START_TIME
+                subtitles={sounds[soundName]["SUBTITLE"]:fade,**subtitles}
+        else:
+            activePreset=id
     activePreset=0
     save_json(ROOTPATH / "data"  / "subtitles.json",{})
     save_json(ROOTPATH / "data"  / "run.json",{"run":1})
@@ -111,8 +139,8 @@ def main():
     del soundPaths
 
     SoundE.listAudioDevices()
-    SoundE.testDevice=int(input("Choose a device to use for the quick listen feature. (the number of the device): "))
-    #SoundE.testDevice=12
+    #SoundE.testDevice=int(input("Choose a device to use for the quick listen feature. (the number of the device): "))
+    SoundE.testDevice=12
     rShiftLock=False
     
     typedStr=""
@@ -124,12 +152,11 @@ def main():
         matched.reverse()
         clippedMatched=matched[selectedIndex:]
         clippedMatched.insert(0,typedStr)
-        run=display.tick({"O":clippedMatched,"P":PRESETS[str(activePreset)]},True)
+        run=display.tick({"O":clippedMatched,"P":PRESETS[activePreset]},True)
         if time.time()%UPDATE_INTERVAL<UPDATE_INTERVAL_ERROR:
             el=time.time()-lastTime
             lastTime=time.time()
             subtitles=update_fadeouts(subtitles,el)
-            subtitles={"subtitle":1.0,"felirat":10}
             try:
                 save_json(ROOTPATH / "data"  / "subtitles.json",subtitles)
             except Exception as e:
@@ -139,9 +166,6 @@ def main():
             except Exception as e:
                 print("main can't write 2\nrace condition\n")
         events=display.getEvents()
-        if events!=[]:
-            pass
-            #print(events)
         for e in events:
             if e.type==pygame.KEYDOWN:
                 if e.key==pygame.K_UP: #scroll up
@@ -159,7 +183,9 @@ def main():
                     soundName=matched[selectedIndex]
                     if soundName:
                         SoundE.play(soundName)
-                        subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
+                        fade=FADE_START_VAL
+                        fade=sounds[soundName]["LENGTH"]+FADE_START_TIME
+                        subtitles={sounds[soundName]["SUBTITLE"]:fade,**subtitles}
                         typedStr=""
                 elif e.key==pygame.K_DELETE: #stop all sound
                     SoundE.stop_all()
@@ -172,59 +198,23 @@ def main():
                 elif e.key==pygame.K_KP_0:
                     activePreset=0
                 elif e.key==pygame.K_KP_1:
-                    if activePreset!=0:
-                        soundName=PRESETS[activePreset]["SOUNDS"][0]
-                        subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
-                    else:
-                        activePreset=1
+                    presetManip(1)
                 elif e.key==pygame.K_KP_2:
-                    if activePreset!=0:
-                        soundName=PRESETS[activePreset]["SOUNDS"][1]
-                        subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
-                    else:
-                        activePreset=2
+                    presetManip(2)
                 elif e.key==pygame.K_KP_3:
-                    if activePreset!=0:
-                        soundName=PRESETS[activePreset]["SOUNDS"][2]
-                        subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
-                    else:
-                        activePreset=3
+                    presetManip(3)
                 elif e.key==pygame.K_KP_4:
-                    if activePreset!=0:
-                        soundName=PRESETS[activePreset]["SOUNDS"][3]
-                        subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
-                    else:
-                        activePreset=4
+                    presetManip(4)
                 elif e.key==pygame.K_KP_5:
-                    if activePreset!=0:
-                        soundName=PRESETS[activePreset]["SOUNDS"][4]
-                        subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
-                    else:
-                        activePreset=5
+                    presetManip(5)
                 elif e.key==pygame.K_KP_6:
-                    if activePreset!=0:
-                        soundName=PRESETS[activePreset]["SOUNDS"][5]
-                        subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
-                    else:
-                        activePreset=6
+                    presetManip(6)
                 elif e.key==pygame.K_KP_7:
-                    if activePreset!=0:
-                        soundName=PRESETS[activePreset]["SOUNDS"][6]
-                        subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
-                    else:
-                        activePreset=7
+                    presetManip(7)
                 elif e.key==pygame.K_KP_8:
-                    if activePreset!=0:
-                        soundName=PRESETS[activePreset]["SOUNDS"][7]
-                        subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
-                    else:
-                        activePreset=8
+                    presetManip(8)
                 elif e.key==pygame.K_KP_9:
-                    if activePreset!=0:
-                        soundName=PRESETS[activePreset]["SOUNDS"][8]
-                        subtitles={sounds[soundName]["SUBTITLE"]:FADE_START_VAL,**subtitles}
-                    else:
-                        activePreset=9
+                    presetManip(9)
                 elif e.key!=pygame.K_ESCAPE: #if not esc add character to search
                     typedStr+=e.unicode
             elif e.type==pygame.KEYUP:

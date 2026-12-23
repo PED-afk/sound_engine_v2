@@ -56,7 +56,10 @@ class Display:
                     rendered_text=font_bold.render(str(line), True, self.__letterColor)
                 else:
                     rendered_text=font.render(str(line), True, self.__letterColor)
-                rendered_text.set_alpha(int(min(1.0,alphas[i]) * 255))
+                cur_alp=alphas[i]
+                if cur_alp>1.0:
+                    cur_alp=1.0
+                rendered_text.set_alpha(int(min(1.0,cur_alp) * 255))
                 self.__screen.blit(rendered_text, (self.__margins[0], y-self.__margins[0]))
                 y-=line_height
 
