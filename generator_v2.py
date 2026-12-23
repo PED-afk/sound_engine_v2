@@ -12,6 +12,13 @@ from scipy.signal import resample_poly
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import threading
 import os
+#hide pygame message and warning for out of date package
+os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "1"
+import warnings
+warnings.filterwarnings("ignore", category=UserWarning, module="pygame.pkgdata")
+
+import subprocess
+import sys
 
 from own_print import printLog
 from classes.display import Display
@@ -361,9 +368,9 @@ def generate_sound(definition_path: Path, lang:str="eng"):
                 if max_duration is not None and play_time >= max_duration:
                     break
 
-                selected_path = random.choice(sound["choices"])
+                selected_path=random.choice(sound["choices"])
                 try:
-                    audio = load_audio(selected_path)
+                    audio=load_audio(selected_path)
                 except Exception as exc:
                     printLog("error",f"Could not load {selected_path}: {exc}")
                     continue
@@ -585,6 +592,14 @@ def main(lang:str,genWhat:list[bool]=[True,True]):
 
 
 if __name__ == "__main__":
+    from own_print import printLog
+    printLog("log","Running generator version 2.")
+    printLog("log","Newer version available. Switching to generator v3.")
+    ROOTPATH = Path(__file__).resolve().parent
+    NEXT=ROOTPATH / "generator_v3.py"
+    subprocess.Popen([sys.executable, NEXT],start_new_session=True)
+    exit()
+    
     doEng=True
     genThis=[True,True]
     printLog("input","Gen new sound definitions (Y/n): ",end="")

@@ -77,5 +77,5 @@
     "SPEED": 30,
     "WAIT_BEFORE_MOVE":0.0,
     "VOLUME":1,
-    "MAX_DUR":600
+    "MAX_DUR":3600
 }

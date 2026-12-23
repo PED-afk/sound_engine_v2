@@ -81,3 +81,8 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
         except Exception as e:
             break
     print(Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True,end=end)
+
+
+print("")
+
+

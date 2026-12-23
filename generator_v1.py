@@ -11,6 +11,13 @@ from scipy.signal import resample_poly
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import os
+#hide pygame message and warning for out of date package
+os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "1"
+import warnings
+warnings.filterwarnings("ignore", category=UserWarning, module="pygame.pkgdata")
+
+import subprocess
+import sys
 
 
 # ============================================================
@@ -601,8 +608,14 @@ def main(lang:str,justNew:bool=True):
 
 
 if __name__ == "__main__":
-    print("Run the generator v2 not this")
+    from own_print import printLog
+    printLog("log","Running generator version 1.")
+    printLog("log","Newer version available. Switching to generator v2.")
+    ROOTPATH = Path(__file__).resolve().parent
+    NEXT=ROOTPATH / "generator_v2.py"
+    subprocess.Popen([sys.executable, NEXT],start_new_session=True)
     exit()
+    
     doEng=True
     justNew=(True if input("Gen just new sound definitions (Y/n): ").lower()=="y" else False)
     startTime=time.time()

@@ -62,7 +62,7 @@ class Display:
 
         def presets(d:dict):
             """d format: {"NAME":"Train","SOUNDS":()}"""
-            print(d)
+            #print(d)
             line_height=font.get_linesize()
             screen_width, screen_height=self.__screen.get_size()
             y=line_height

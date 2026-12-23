@@ -9,6 +9,12 @@ import pygame
 from pathlib import Path
 import math
 
+import os
+#hide pygame message and warning for out of date package
+os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "1"
+import warnings
+warnings.filterwarnings("ignore", category=UserWarning, module="pygame.pkgdata")
+
 import subprocess
 import sys
 
@@ -105,8 +111,8 @@ def main():
     del soundPaths
 
     SoundE.listAudioDevices()
-    #SoundE.testDevice=int(input("Choose a device to use for the quick listen feature. (the number of the device): "))
-    SoundE.testDevice=12
+    SoundE.testDevice=int(input("Choose a device to use for the quick listen feature. (the number of the device): "))
+    #SoundE.testDevice=12
     rShiftLock=False
     
     typedStr=""
@@ -123,6 +129,7 @@ def main():
             el=time.time()-lastTime
             lastTime=time.time()
             subtitles=update_fadeouts(subtitles,el)
+            subtitles={"subtitle":1.0,"felirat":10}
             try:
                 save_json(ROOTPATH / "data"  / "subtitles.json",subtitles)
             except Exception as e:
