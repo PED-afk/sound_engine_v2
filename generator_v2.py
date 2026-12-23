@@ -10,9 +10,11 @@ import soundfile as sf
 from scipy.signal import resample_poly
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import threading
 import os
 
 from own_print import printLog
+from classes.display import Display
 
 
 # ============================================================
@@ -260,263 +262,268 @@ def distance_gain(position):
 # JSON PROCESSING / MIXING
 # ============================================================
 def generate_sound(definition_path: Path, lang:str="eng"):
-    printLog("debug",f"Started generating {definition_path}")
-    with open(definition_path, "r", encoding="utf-8") as f:
-        definition = json.load(f)
+    with actives_lock:
+        actives["O"].append(definition_path.name)
+    try:
+        printLog("debug",f"Started generating {definition_path}")
+        with open(definition_path, "r", encoding="utf-8") as f:
+            definition = json.load(f)
 
-    name = definition["NAME"]
-    subtitle = definition.get("SUBTITLE", "")
+        name = definition["NAME"]
+        subtitle = definition.get("SUBTITLE", "")
 
-    speed = float(definition.get("SPEED", 0))
-    movement_delay = float(definition.get("WAIT_BEFORE_MOVE", 0))
+        speed = float(definition.get("SPEED", 0))
+        movement_delay = float(definition.get("WAIT_BEFORE_MOVE", 0))
 
-    orbit_mode = "START" not in definition
+        orbit_mode = "START" not in definition
 
-    if orbit_mode:
-        if "DIST" not in definition or "SPEED" not in definition:
-            raise ValueError("Orbit mode requires DIST and SPEED")
+        if orbit_mode:
+            if "DIST" not in definition or "SPEED" not in definition:
+                raise ValueError("Orbit mode requires DIST and SPEED")
 
-        orbit_distance = float(definition["DIST"])
+            orbit_distance = float(definition["DIST"])
 
-        if orbit_distance < 0:
-            raise ValueError("DIST cannot be negative")
+            if orbit_distance < 0:
+                raise ValueError("DIST cannot be negative")
 
-        start = None
-        end = None
+            start = None
+            end = None
 
-    else:
-        start = definition["START"]
-        end = definition["END"]
-        orbit_distance = None
-    
-    master_volume = float(definition.get("VOLUME", 1.0))
-    # Maximum total playback duration (seconds).
-    # None means unlimited.
-    max_duration = definition.get("MAX_DUR")
-    if max_duration is not None:
-        max_duration = max(0.0, float(max_duration))
-    sounds = definition.get("SOUNDS", [])
-
-    # Resolve each sound source. A PATH may refer to one audio file or a folder.
-    # Folder contents are selected independently for every scheduled playback.
-    loaded_sounds = []
-
-    for sound in sounds:
-        raw_path = sound["PATH"].removeprefix(
-            "d:\\Python_Projects\\sound_engine_v2\\"
-        )
-        source_path = resolve_path(raw_path)
-        source_path = resolve_language_path(source_path, lang)
-        choices = get_audio_choices(source_path)
-
-        if not choices:
-            printLog("warning",f"Missing audio file or empty folder in sound {definition_path.name}: {source_path}")
-            continue
-
-        times = max(1, int(sound.get("TIMES", 1)))
-        wait = max(0.0, float(sound.get("WAIT", 0)))
-        wait_before = max(0.0, float(sound.get("WAIT_BEFORE", 0)))
-        volume = float(sound.get("VOLUME", 1.0))
-
-        wait_for_prev = "WAIT_FOR_PREV" in sound
-        start_with_prev = "START_WITH_PREV" in sound
-
-        loaded_sounds.append({
-            "choices": choices,
-            "times": times,
-            "wait": wait,
-            "wait_before": wait_before,
-            "wait_for_prev": wait_for_prev,
-            "start_with_prev": start_with_prev,
-            "volume": volume,
-        })
-
-    if not loaded_sounds:
-        printLog("error",f"No valid sounds in {definition_path.name}")
-        return
-
-    # Calculate when each subsound should play. For folder sources, choose and
-    # load a fresh random file for every repeat (not once per TIMES group).
-    scheduled = []
-    total_duration = 0.0
-    previous_end_time = 0.0
-    previous_start_time = 0.0
-
-    for sound in loaded_sounds:
-        if sound["start_with_prev"]:
-            play_time = previous_start_time
-        elif sound["wait_for_prev"]:
-            play_time = previous_end_time
         else:
-            play_time = sound["wait_before"]
+            start = definition["START"]
+            end = definition["END"]
+            orbit_distance = None
+        
+        master_volume = float(definition.get("VOLUME", 1.0))
+        # Maximum total playback duration (seconds).
+        # None means unlimited.
+        max_duration = definition.get("MAX_DUR")
+        if max_duration is not None:
+            max_duration = max(0.0, float(max_duration))
+        sounds = definition.get("SOUNDS", [])
 
-        first_start_time = play_time
-        last_end_time = play_time
+        # Resolve each sound source. A PATH may refer to one audio file or a folder.
+        # Folder contents are selected independently for every scheduled playback.
+        loaded_sounds = []
 
-        for repeat in range(sound["times"]):
-            # Do not start any new sounds after MAX_DUR.
-            if max_duration is not None and play_time >= max_duration:
-                break
+        for sound in sounds:
+            raw_path = sound["PATH"].removeprefix("d:\\Python_Projects\\sound_engine_v2\\").removeprefix("d:\\\\Python_Projects\\\\sound_engine_v2\\\\")
+            source_path = resolve_path(raw_path)
+            source_path = resolve_language_path(source_path, lang)
+            choices = get_audio_choices(source_path)
 
-            selected_path = random.choice(sound["choices"])
-            try:
-                audio = load_audio(selected_path)
-            except Exception as exc:
-                printLog("error",f"Could not load {selected_path}: {exc}")
+            if not choices:
+                printLog("warning",f"Missing audio file or empty folder in sound {definition_path.name}: {source_path}")
                 continue
 
-            sound_duration = len(audio) / SAMPLE_RATE
-            scheduled.append({
-                "audio": audio,
-                "start_time": play_time,
-                "volume": sound["volume"],
+            times = max(1, int(sound.get("TIMES", 1)))
+            wait = max(0.0, float(sound.get("WAIT", 0)))
+            wait_before = max(0.0, float(sound.get("WAIT_BEFORE", 0)))
+            volume = float(sound.get("VOLUME", 1.0))
+
+            wait_for_prev = "WAIT_FOR_PREV" in sound
+            start_with_prev = "START_WITH_PREV" in sound
+
+            loaded_sounds.append({
+                "choices": choices,
+                "times": times,
+                "wait": wait,
+                "wait_before": wait_before,
+                "wait_for_prev": wait_for_prev,
+                "start_with_prev": start_with_prev,
+                "volume": volume,
             })
-            total_duration = max(total_duration,play_time + sound_duration)
-            last_end_time = play_time + sound_duration
-            play_time += sound_duration + sound["wait"]
 
-        if scheduled:
-            previous_start_time = first_start_time
-            previous_end_time = last_end_time
+        if not loaded_sounds:
+            printLog("error",f"No valid sounds in {definition_path.name}")
+            return
 
-    if total_duration <= 0:
-        printLog("warning",f"Empty sound: {name}")
-        return
+        # Calculate when each subsound should play. For folder sources, choose and
+        # load a fresh random file for every repeat (not once per TIMES group).
+        scheduled = []
+        total_duration = 0.0
+        previous_end_time = 0.0
+        previous_start_time = 0.0
 
-    total_frames = int(math.ceil(total_duration * SAMPLE_RATE))
+        for sound in loaded_sounds:
+            if sound["start_with_prev"]:
+                play_time = previous_start_time
+            elif sound["wait_for_prev"]:
+                play_time = previous_end_time
+            else:
+                play_time = sound["wait_before"]
 
-    if not orbit_mode:
-        # Check whether the sound has enough time to reach END
-        travel_distance = np.linalg.norm(
-            np.asarray(end, dtype=float) - np.asarray(start, dtype=float)
+            first_start_time = play_time
+            last_end_time = play_time
+
+            for repeat in range(sound["times"]):
+                # Do not start any new sounds after MAX_DUR.
+                if max_duration is not None and play_time >= max_duration:
+                    break
+
+                selected_path = random.choice(sound["choices"])
+                try:
+                    audio = load_audio(selected_path)
+                except Exception as exc:
+                    printLog("error",f"Could not load {selected_path}: {exc}")
+                    continue
+
+                sound_duration = len(audio) / SAMPLE_RATE
+                scheduled.append({
+                    "audio": audio,
+                    "start_time": play_time,
+                    "volume": sound["volume"],
+                })
+                total_duration = max(total_duration,play_time + sound_duration)
+                last_end_time = play_time + sound_duration
+                play_time += sound_duration + sound["wait"]
+
+            if scheduled:
+                previous_start_time = first_start_time
+                previous_end_time = last_end_time
+
+        if total_duration <= 0:
+            printLog("warning",f"Empty sound: {name}")
+            return
+
+        total_frames = int(math.ceil(total_duration * SAMPLE_RATE))
+
+        if not orbit_mode:
+            # Check whether the sound has enough time to reach END
+            travel_distance = np.linalg.norm(
+                np.asarray(end, dtype=float) - np.asarray(start, dtype=float)
+            )
+            travel_time = travel_distance / speed if speed > 0 else float("inf")
+            arrival_time = movement_delay + travel_time
+            if total_duration >= arrival_time:
+                pass
+                #print(f"[REACHED END] {name}: {end} (at {arrival_time:.2f}s)")
+            else:
+                printLog("warning",f"{name} did not reach end point:")
+                printLog("info_ext",f"Stopped at: {get_position(total_duration, start, end, speed, movement_delay).tolist()}")
+                printLog("info_ext",f"Should have ended at: {end}")
+
+
+
+        # Output channels: FL, FR, RL, RR, LFE
+        #output = np.zeros((total_frames, 5), dtype=np.float32)
+        channels = get_output_channels()
+        channel_count = len(channels)
+
+        output = np.zeros(
+            (total_frames, channel_count),
+            dtype=np.float32
         )
-        travel_time = travel_distance / speed if speed > 0 else float("inf")
-        arrival_time = movement_delay + travel_time
-        if total_duration >= arrival_time:
-            pass
-            #print(f"[REACHED END] {name}: {end} (at {arrival_time:.2f}s)")
-        else:
-            printLog("warning",f"{name} did not reach end point:")
-            printLog("info_ext",f"Stopped at: {get_position(total_duration, start, end, speed, movement_delay).tolist()}")
-            printLog("info_ext",f"Should have ended at: {end}")
 
+        # Mix each sound into the output
+        for item in scheduled:
+            audio = item["audio"]
+            sound_start = int(item["start_time"] * SAMPLE_RATE)
+            sound_volume = item["volume"]
 
+            audio_frames = len(audio)
 
-    # Output channels: FL, FR, RL, RR, LFE
-    #output = np.zeros((total_frames, 5), dtype=np.float32)
-    channels = get_output_channels()
-    channel_count = len(channels)
+            for offset in range(0, audio_frames, CHUNK_SIZE):
+                chunk = audio[offset:offset + CHUNK_SIZE]
 
-    output = np.zeros(
-        (total_frames, channel_count),
-        dtype=np.float32
-    )
+                if len(chunk) == 0:
+                    continue
 
-    # Mix each sound into the output
-    for item in scheduled:
-        audio = item["audio"]
-        sound_start = int(item["start_time"] * SAMPLE_RATE)
-        sound_volume = item["volume"]
+                absolute_start = sound_start + offset
+                absolute_end = min(absolute_start + len(chunk), total_frames)
 
-        audio_frames = len(audio)
+                if absolute_start >= total_frames:
+                    break
 
-        for offset in range(0, audio_frames, CHUNK_SIZE):
-            chunk = audio[offset:offset + CHUNK_SIZE]
+                chunk = chunk[:absolute_end - absolute_start]
+                frames = len(chunk)
 
-            if len(chunk) == 0:
-                continue
-
-            absolute_start = sound_start + offset
-            absolute_end = min(absolute_start + len(chunk), total_frames)
-
-            if absolute_start >= total_frames:
-                break
-
-            chunk = chunk[:absolute_end - absolute_start]
-            frames = len(chunk)
-
-            # Absolute time of every sample in this chunk
-            times = (
-                np.arange(absolute_start, absolute_start + frames)
-                / SAMPLE_RATE
-            )
-            # Spatial position and attenuation
-            positions = np.array([
-                get_position(
-                    t,
-                    start,
-                    end,
-                    speed,
-                    movement_delay,
-                    orbit_mode,
-                    orbit_distance if orbit_mode else 0
+                # Absolute time of every sample in this chunk
+                times = (
+                    np.arange(absolute_start, absolute_start + frames)
+                    / SAMPLE_RATE
                 )
-                for t in times
-            ])
+                # Spatial position and attenuation
+                positions = np.array([
+                    get_position(
+                        t,
+                        start,
+                        end,
+                        speed,
+                        movement_delay,
+                        orbit_mode,
+                        orbit_distance if orbit_mode else 0
+                    )
+                    for t in times
+                ])
 
-            distances = np.linalg.norm(positions, axis=1)
+                distances = np.linalg.norm(positions, axis=1)
 
-            attenuations = 1.0 / (
-                1.0 + (distances / DISTANCE_REFERENCE) ** 2
-            )
+                attenuations = 1.0 / (
+                    1.0 + (distances / DISTANCE_REFERENCE) ** 2
+                )
 
-            # Get speaker gains for each sample
-            speaker_gains = [
-                get_spatial_gains(position)
-                for position in positions
-            ]
+                # Get speaker gains for each sample
+                speaker_gains = [
+                    get_spatial_gains(position)
+                    for position in positions
+                ]
 
-            # Convert gains into output channel order
-            gains = np.array([
-                [speaker_gains[i].get(channel, 0.0) for channel in channels]
-                for i in range(len(chunk))
-            ], dtype=np.float32)
+                # Convert gains into output channel order
+                gains = np.array([
+                    [speaker_gains[i].get(channel, 0.0) for channel in channels]
+                    for i in range(len(chunk))
+                ], dtype=np.float32)
 
-            # Mix audio into channels
-            mixed = (
-                chunk[:, None]
-                * gains
-                * attenuations[:, None]
-                * sound_volume
-                * master_volume
-            )
+                # Mix audio into channels
+                mixed = (
+                    chunk[:, None]
+                    * gains
+                    * attenuations[:, None]
+                    * sound_volume
+                    * master_volume
+                )
 
-            output[absolute_start:absolute_end] += mixed
+                output[absolute_start:absolute_end] += mixed
 
-    # Prevent clipping without distorting relative mix
-    peak = np.max(np.abs(output))
+        # Prevent clipping without distorting relative mix
+        peak = np.max(np.abs(output))
 
-    if peak > 1.0:
-        output /= peak
+        if peak > 1.0:
+            output /= peak
 
-    # Save WAV
-    PLAYABLES_DIR.mkdir(parents=True, exist_ok=True)
+        # Save WAV
+        PLAYABLES_DIR.mkdir(parents=True, exist_ok=True)
 
-    output_path = (PLAYABLES_DIR / f"{name}.wav").resolve()
+        output_path = (PLAYABLES_DIR / f"{name}.wav").resolve()
 
-    sf.write(
-        output_path,
-        output,
-        SAMPLE_RATE,
-        subtype="PCM_24"
-    )
+        sf.write(
+            output_path,
+            output,
+            SAMPLE_RATE,
+            subtype="PCM_24"
+        )
 
-    # Save metadata
-    metadata = {
-        "NAME": name,
-        "PATH": str(output_path),
-        "SUBTITLE": subtitle,
-        "LENGTH": float(total_duration),
-    }
+        # Save metadata
+        metadata = {
+            "NAME": name,
+            "PATH": str(output_path),
+            "SUBTITLE": subtitle,
+            "LENGTH": float(total_duration),
+        }
 
-    metadata_path = PLAYABLES_DIR / f"{name}.json"
+        metadata_path = PLAYABLES_DIR / f"{name}.json"
 
-    with open(metadata_path, "w", encoding="utf-8") as f:
-        json.dump(metadata, f, indent=4, ensure_ascii=False)
+        with open(metadata_path, "w", encoding="utf-8") as f:
+            json.dump(metadata, f, indent=4, ensure_ascii=False)
 
-    printLog("info",f"{name} completed.")
-    printLog("info_ext",f"Saved to: {output_path}")
-    printLog("info_ext",f"Duration: {total_duration:.2f}s")
+        printLog("info",f"{name} completed.")
+        printLog("info_ext",f"Saved to: {output_path}")
+        printLog("info_ext",f"Duration: {total_duration:.2f}s")
+    finally:
+        with actives_lock:
+            if definition_path.name in actives["O"]:
+                actives["O"].remove(definition_path.name)
 
 
 # ============================================================
@@ -539,10 +546,13 @@ def main(lang:str,genWhat:list[bool]=[True,True]):
     if genWhat[1]:
         definition_files += sorted(REDEFINITIONS_DIR.glob("*.json"))
 
-    printLog("info",f"Found {len(definition_files)} sound definitions.")
+    SoundDefLen=len(definition_files)
+    printLog("info",f"Found {SoundDefLen} sound definitions.")
 
     printLog("info",f"CPU count: {os.cpu_count()}")
     MAX_WORKERS=10
+    printLog("input","Used CPU count (int): ",end="")
+    MAX_WORKERS=int(input(""))
     CPU_COUNT=os.cpu_count() or 4
     max_workers=min(CPU_COUNT, MAX_WORKERS, len(definition_files))
     if max_workers==0:
@@ -551,24 +561,43 @@ def main(lang:str,genWhat:list[bool]=[True,True]):
     printLog("info",f"Generating with {max_workers} threads...\n")
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures={executor.submit(generate_sound, path, lang): path for path in definition_files}
+        pending=set(futures.keys())
+        while pending:
+            tick_start=time.perf_counter()
+            finished={future for future in pending if future.done()}
 
-        for future in as_completed(futures):
-            definition_path=futures[future]
-            try:
-                future.result()
-                printLog("log",f"Finished {definition_path.name}")
-            except Exception as e:
-                printLog("error",f"{definition_path.name}: {e}")
-
-    printLog("log","Finished generating playables.")
+            for future in finished:
+                definition_path = futures[future]
+                try:
+                    future.result()
+                    printLog("log", f"Finished {definition_path.name}")
+                except Exception as e:
+                    printLog("error", f"{definition_path.name}: {e}")
+            pending-=finished
+            actives["O"][0]=f"Done: {SoundDefLen-len(pending)}/{SoundDefLen}"
+            screen.tick(actives,boldFirst=True)
+            
+            elapsed=time.perf_counter()-tick_start
+            sleep_time=SCREEN_TICK_INTERVAL-elapsed
+            if pending and sleep_time>0:
+                time.sleep(sleep_time)
+    printLog("log", "Finished generating playables.")
 
 
 if __name__ == "__main__":
     doEng=True
     genThis=[True,True]
-    genThis[0]=(True if input("Gen new sound definitions (Y/n): ").lower()[0]=="y" else False)
-    genThis[1]=(True if input("Gen old sound definitions (Y/n): ").lower()[0]=="y" else False)
+    printLog("input","Gen new sound definitions (Y/n): ",end="")
+    genThis[0]=(True if input("").lower()[0]=="y" else False)
+    printLog("input","Gen old sound definitions (Y/n): ",end="")
+    genThis[1]=(True if input("").lower()[0]=="y" else False)
+    
+    actives = {"O": ["Done: 0/0",""]}
+    actives_lock = threading.Lock()
+    SCREEN_TICK_INTERVAL=1/20
+    
     startTime=time.time()
+    screen=Display(frame=True,sizable=True,name="Generation")
     if doEng:
         main(lang="eng",genWhat=genThis)
     else:

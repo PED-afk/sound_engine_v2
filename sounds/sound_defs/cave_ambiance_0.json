@@ -4,70 +4,70 @@
     "SOUNDS": [
         {
             "PATH":"sounds\\UNI\\ambiance\\wind\\cave\\hole_amb3.wav",
-            "TIMES":300,
+            "TIMES":200,
             "WAIT":0,
             "WAIT_BEFORE":0,
             "VOLUME":1
         },
         {
             "PATH":"sounds\\UNI\\ambiance\\rock\\rock_scrape_rough_loop1.wav",
-            "TIMES":300,
+            "TIMES":200,
             "WAIT":71,
             "WAIT_BEFORE":53,
             "VOLUME":1
         },
         {
             "PATH":"sounds\\UNI\\ambiance\\rock\\fall\\",
-            "TIMES":300,
+            "TIMES":200,
             "WAIT":68,
             "WAIT_BEFORE":120,
             "VOLUME":1
         },
         {
             "PATH":"sounds\\UNI\\ambiance\\cave\\",
-            "TIMES":300,
+            "TIMES":200,
             "WAIT":101,
             "WAIT_BEFORE":13,
             "VOLUME":1
         },
         {
             "PATH":"sounds\\UNI\\ambiance\\creak\\wood\\",
-            "TIMES":300,
+            "TIMES":200,
             "WAIT":123,
             "WAIT_BEFORE":43,
             "VOLUME":1
         },
         {
             "PATH":"sounds\\UNI\\ambiance\\creak\\creak5.wav",
-            "TIMES":300,
+            "TIMES":200,
             "WAIT":144,
             "WAIT_BEFORE":70,
             "VOLUME":1
         },
         {
             "PATH":"sounds\\UNI\\creatures\\strider\\creak\\",
-            "TIMES":300,
+            "TIMES":200,
             "WAIT":74,
             "WAIT_BEFORE":101,
             "VOLUME":1
         },
         {
             "PATH":"sounds\\UNI\\ambiance\\metal\\",
-            "TIMES":300,
+            "TIMES":200,
             "WAIT":81,
             "WAIT_BEFORE":200,
             "VOLUME":1
         },
         {
             "PATH":"sounds\\UNI\\ambiance\\water\\drips\\close\\",
-            "TIMES":300,
+            "TIMES":200,
             "WAIT":15,
             "WAIT_BEFORE":47,
             "VOLUME":1
         },
         {
             "PATH":"sounds\\UNI\\ambiance\\water\\drips\\distant\\",
-            "TIMES":300,
+            "TIMES":200,
             "WAIT":20,
             "WAIT_BEFORE":32,
             "VOLUME":1
@@ -77,5 +77,5 @@
     "SPEED": 30,
     "WAIT_BEFORE_MOVE":0.0,
     "VOLUME":1,
-    "MAX_DUR":3600
+    "MAX_DUR":600
 }

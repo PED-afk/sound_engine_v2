@@ -3,7 +3,7 @@
     "SUBTITLE": "*Big fire crackles*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\ambiance\\fire\\fire_big_loop1.wav",
+            "PATH": "sounds\\UNI\\ambiance\\fire\\fire_big_loop1.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

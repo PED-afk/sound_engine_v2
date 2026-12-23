@@ -16,8 +16,9 @@ class Sound:
         self.sounds={}
         self.active_streams={}
         self.lock=threading.Lock()
-        self.output_device = outputDevice
+        self.output_device=outputDevice
         self.testDevice=None
+        self.testChannels=1
 
         # Cache all audio files in memory
         for sound_name, file_path in soundFiles.items():
@@ -32,6 +33,24 @@ class Sound:
                 "sample_rate": sample_rate,
                 "channels": audio.shape[1]
             }
+            
+    def _downmix(self, audio, channels):
+        """
+        Convert audio to mono or stereo.
+        """
+
+        if channels == 1:
+            # Merge all channels into mono
+            audio = np.mean(audio, axis=1, keepdims=True)
+        elif channels == 2:
+            if audio.shape[1] > 2:
+                # Merge even channels into left, odd channels into right
+                left = np.mean(audio[:, 0::2], axis=1)
+                right = np.mean(audio[:, 1::2], axis=1)
+                audio = np.column_stack((left, right))
+            elif audio.shape[1] == 1:
+                audio = np.repeat(audio, 2, axis=1)
+        return audio.astype(np.float32)
 
     def play(self, sound_name:str, device=None):
         if sound_name not in self.sounds:
@@ -43,15 +62,22 @@ class Sound:
             device if device is not None
             else self.output_device
         )
+        
+        audio = sound["audio"]
+        channels = sound["channels"]
+        #test device stuff
+        if selected_device == self.testDevice:
+            channels = self.testDeviceChannels
+            audio = self._downmix(audio, channels)
 
         with self.lock:
             # Stop an existing instance with the same name
             if sound_name in self.active_streams:
                 self._stop_locked(sound_name)
 
-            stream=sd.OutputStream(
+            stream = sd.OutputStream(
                 samplerate=sound["sample_rate"],
-                channels=sound["channels"],
+                channels=channels,
                 dtype="float32",
                 device=selected_device
             )
@@ -62,7 +88,8 @@ class Sound:
 
             def playback():
                 try:
-                    stream.write(sound["audio"])
+                    #stream.write(sound["audio"])
+                    stream.write(audio)
                 except sd.PortAudioError:
                     pass
                 finally:

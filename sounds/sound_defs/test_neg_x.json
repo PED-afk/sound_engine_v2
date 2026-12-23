@@ -3,7 +3,7 @@
     "SUBTITLE": "button",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\UI\\beep.wav",
+            "PATH": "sounds\\UNI\\UI\\beep.wav",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

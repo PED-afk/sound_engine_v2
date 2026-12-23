@@ -53,8 +53,10 @@ def getPrintColor(logType:str)->str:
         return Colors.YELLOW
     elif logType=="debug2":
         return Colors.BROWN
-    elif logType=="log":
+    elif logType in ["log"]:
         return Colors.CYAN
+    elif logType in ["input"]:
+        return Colors.PURPLE
     elif logType=="log2":
         return Colors.CYAN
     elif logType in ["info"]:
@@ -63,11 +65,11 @@ def getPrintColor(logType:str)->str:
         return Colors.BLACK
     return ""
 
-def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1):
+def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str="\n"):
     """
     """
     if logType not in ["error","log2"]:
-        return
+        pass#return
     extra=getPrintColor(logType)
     extra+=Colors.BOLD
     fromFunction=""
@@ -78,4 +80,4 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1):
             fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
         except Exception as e:
             break
-    print(Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True)
+    print(Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True,end=end)
