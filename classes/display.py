@@ -22,16 +22,21 @@ class Display:
     def getEvents(self):
         return self.__pygameEvents
 
-    def tick(self,stuff:dict,boldFirst:bool=False):
-        self.__pygameEvents=pygame.event.get()
-        for e in self.__pygameEvents:
-            if e.type == QUIT:
-                return False
-            if e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
-                return False
+    def tick(self,stuff:dict,boldFirst:bool=False) -> bool:
+        try:
+            self.__pygameEvents=pygame.event.get()
+            for e in self.__pygameEvents:
+                if e.type == QUIT:
+                    return False
+                if e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
+                    return False
 
-        self.__drawScreen(stuff,boldFirst)
-        pygame.display.update()
+            self.__drawScreen(stuff,boldFirst)
+            pygame.display.update()
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            raise
         return True
 
     

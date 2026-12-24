@@ -56,6 +56,8 @@ SPEAKERS=[
 LFE_CHANNEL=4
 """
 
+SCREEN_TICK_INTERVAL=1 / 20
+
 
 def get_output_channels():
     if OUTPUT_LAYOUT=="4.1":
@@ -762,10 +764,7 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
     )
 
     if max_workers <= 0:
-        printLog(
-            "info",
-            "No sound definitions found or max_worker is set incorrectly.",
-        )
+        printLog("info","No sound definitions found or max_worker is set incorrectly.")
         return
 
     printLog("info", f"Generating with {max_workers} threads...\n")
@@ -779,9 +778,7 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
 
         while pending:
             tick_start=time.perf_counter()
-            finished={
-                future for future in pending if future.done()
-            }
+            finished={future for future in pending if future.done()}
 
             for future in finished:
                 definition_path=futures[future]
@@ -793,17 +790,19 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
                     import traceback
                     traceback.print_exc()
 
-            pending -= finished
+            pending-=finished
             
-            active_snapshot={"OC":{}}
+            completed=sound_definition_count-len(pending)
+            if sound_definition_count!=0:
+                color=1.0*(completed/sound_definition_count)
+            else:
+                color=1.0
+            snapshot={"OC":{f"Done: {completed}/{sound_definition_count}":color,"":1.0}}
             with actives_lock:
-                temp=list(actives["OC"].items())
-                temp[0]=(f"Done: {sound_definition_count-len(pending)}/{sound_definition_count}",1.0)
-                actives["OC"]=dict(temp)
-                active_snapshot={"OC": actives["OC"].copy()}
+                snapshot["OC"].update(actives["OC"].copy())
             with finished_lock:
-                active_snapshot["OC"].update(finishedOnes)
-            screen.tick(active_snapshot, boldFirst=True)
+                snapshot["OC"].update(finishedOnes.copy())
+            screen.tick(snapshot, boldFirst=True)
 
             sleep_time=SCREEN_TICK_INTERVAL-(
                 time.perf_counter()-tick_start
@@ -824,11 +823,10 @@ if __name__=="__main__":
     printLog("input","Gen old sound definitions (Y/n): ",end="")
     genThis[1]=(True if input("").lower()[0]=="y" else False)
 
-    actives={"OC": {"Done: 0/0":1.0, "":1.0}}
+    actives={"OC": {}}
     actives_lock=threading.Lock()
     finishedOnes={}
     finished_lock=threading.Lock()
-    SCREEN_TICK_INTERVAL=1 / 20
 
     start_time=time.time()
     if doEng:
@@ -848,5 +846,7 @@ if __name__=="__main__":
         time_unit="h"
 
     print()
-    printLog("log2",f"Generation time: {display_time} {time_unit}\n")
+    printLog("log2",f"\nGeneration time: {display_time} {time_unit}\n")
+    printLog("input","Done. Please confirm.",end="")
+    input("")
     

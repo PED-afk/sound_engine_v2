@@ -84,10 +84,12 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
             fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
         except Exception as e:
             break
-    newLineCount=0
+    newLines=""
     while content[0]=="\n":
-        newLineCount+=1
-        content.removeprefix("\n")
+        newLines+="\n"
+        content=content.removeprefix("\n")
+    if newLines!="":
+        print(newLines)
     print(Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True,end=end)
 
 
