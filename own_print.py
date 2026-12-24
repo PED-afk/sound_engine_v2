@@ -116,7 +116,7 @@ if __name__=="__main__":
     def funcForDepth1():
         def funcForDepth2():
             def funcForDepth3():
-                test="Test text to test color and indentation. Also to demonstrate"
+                test="Test text to test color and indentation. Also to demonstrate."
                 ca=False
                 for i in range(9):
                     printLog("debug",test,colorAll=ca,depth=i-4)
