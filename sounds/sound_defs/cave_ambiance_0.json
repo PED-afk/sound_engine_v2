@@ -4,7 +4,7 @@
     "SOUNDS": [
         {
             "PATH":"sounds\\UNI\\ambiance\\wind\\cave\\hole_amb3.wav",
-            "TIMES":200,
+            "TIMES":500,
             "WAIT":0,
             "WAIT_BEFORE":0,
             "VOLUME":1
