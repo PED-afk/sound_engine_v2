@@ -1,0 +1,58 @@
+{
+    "NAME": "amb_citadel_0",
+    "SUBTITLE": "*Citadel sounds*",
+    "SOUNDS": [
+        {
+            "PATH":"sounds\\UNI\\ambiance\\citadel\\wall_ambient_loop1.wav",
+            "TIMES":500,
+            "WAIT":0,
+            "WAIT_BEFORE":0,
+            "VOLUME":0.75
+        },
+        {
+            "PATH":"sounds\\UNI\\ambiance\\citadel\\move\\",
+            "TIMES":200,
+            "WAIT":63,
+            "WAIT_BEFORE":131,
+            "VOLUME":1,
+            "FADE":{
+                "IN":0.2,
+                "OUT":0.2
+            }
+        },
+        {
+            "PATH":"sounds\\UNI\\ambiance\\citadel\\wall_crash1.wav",
+            "TIMES":200,
+            "WAIT":239,
+            "WAIT_BEFORE":70,
+            "VOLUME":1,
+            "FADE":{
+                "IN":0.2,
+                "OUT":0.2
+            }
+        },
+        {
+            "PATH":"sounds\\UNI\\ambiance\\citadel\\wall_ambient1.wav",
+            "TIMES":200,
+            "WAIT":69,
+            "WAIT_BEFORE":113,
+            "VOLUME":1,
+            "FADE":{
+                "IN":0.2,
+                "OUT":0.2
+            }
+        },
+        {
+            "PATH":"sounds\\UNI\\ambiance\\citadel\\city\\city_skypass1.wav",
+            "TIMES":200,
+            "WAIT":"r41;120",
+            "WAIT_BEFORE":180,
+            "VOLUME":1
+        }
+    ],
+    "DIST":50,
+    "SPEED": 30,
+    "WAIT_BEFORE_MOVE":0.0,
+    "VOLUME":1,
+    "MAX_DUR":3600
+}

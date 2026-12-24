@@ -5,7 +5,7 @@ import pygame
 from pygame.locals import *
 
 class Display:
-    def __init__(self,size:list[int]=[800,600],frame:bool=False,sizable:bool=False,name:str="EMPTY",screenDef:dict={"BG":(10,10,10),"LC":(255,255,255)}):
+    def __init__(self,size:list[int]=[800,600],frame:bool=False,sizable:bool=False,name:str="EMPTY",screenDef:dict={"BG":(10,10,10),"LC":(255,255,255),"CR":((0,0,0),(255,255,255))}):
         pygame.init()
         self.__defWindowSize=size
         self.__margins=[30,30]
@@ -16,6 +16,7 @@ class Display:
 
         self.__BGColor=screenDef["BG"]
         self.__letterColor=screenDef["LC"]
+        self.__colorRange=screenDef["CR"]
 
         
     def getEvents(self):
@@ -35,7 +36,21 @@ class Display:
 
     
     def __drawScreen(self,stuff,boldFirst:bool=False):
-        def listView(text):
+        def listView(text,alphaIsColor:bool=False):
+            def interpolate_tuple(tuples:tuple[tuple], factor:float):
+                n = len(tuples)
+                position = factor * (n - 1)
+
+                index = int(position)
+                local_factor = position - index
+
+                if index >= n - 1:
+                    return tuples[-1]
+
+                return tuple(
+                    a + (b - a) * local_factor
+                    for a, b in zip(tuples[index], tuples[index + 1])
+                )
             line_height=font.get_linesize()
             screen_width, screen_height=self.__screen.get_size()
             y=screen_height-line_height
@@ -51,15 +66,19 @@ class Display:
                 line=text[i]
                 if y < 0:
                     break
-    
-                if i==1 and boldFirst:
-                    rendered_text=font_bold.render(str(line), True, self.__letterColor)
-                else:
-                    rendered_text=font.render(str(line), True, self.__letterColor)
+                
                 cur_alp=alphas[i]
                 if cur_alp>1.0:
                     cur_alp=1.0
-                rendered_text.set_alpha(int(min(1.0,cur_alp) * 255))
+
+                curColor=(interpolate_tuple(self.__colorRange,cur_alp) if alphaIsColor else self.__letterColor)
+                if i==1 and boldFirst:
+                    rendered_text=font_bold.render(str(line), True, curColor)
+                else:
+                    rendered_text=font.render(str(line), True, curColor)
+                
+                if not alphaIsColor:
+                    rendered_text.set_alpha(int(min(1.0,cur_alp) * 255))
                 self.__screen.blit(rendered_text, (self.__margins[0], y-self.__margins[0]))
                 y-=line_height
 
@@ -79,8 +98,9 @@ class Display:
         
         self.__screen.fill(self.__BGColor)
 
-        font=pygame.font.Font(None, 30)
-        font_bold=pygame.font.Font(None, 30)
+        fontSize=20
+        font=pygame.font.Font(None,fontSize)
+        font_bold=pygame.font.Font(None,fontSize)
         font_bold.set_bold(True)
         
         for key,sub in stuff.items():
@@ -88,3 +108,5 @@ class Display:
                 listView(sub)
             if key=="P": #presets
                 presets(sub)
+            if key=="OC": #original list
+                listView(sub,alphaIsColor=True)

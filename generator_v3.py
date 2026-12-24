@@ -7,6 +7,9 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = "1"
 import warnings
 warnings.filterwarnings("ignore", category=UserWarning, module="pygame.pkgdata")
 
+import subprocess
+import sys
+
 import random
 import threading
 import time
@@ -706,6 +709,11 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
 
 if __name__=="__main__":
     printLog("log","Running generator version 3.")
+    printLog("log","Newer version available. Switching to generator v4.")
+    ROOTPATH = Path(__file__).resolve().parent
+    NEXT=ROOTPATH / "generator_v4.py"
+    subprocess.Popen([sys.executable, NEXT],start_new_session=True)
+    exit()
     
     doEng=True
     genThis=[True,True]

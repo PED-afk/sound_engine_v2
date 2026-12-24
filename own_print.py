@@ -34,9 +34,11 @@ class Colors:
     END="\033[0m"
 
     #own finds
+    BLACK_ON_BLACK="\033[30;40m"
+    BLACK_ON_BLACK="\033[38;2;0;0;0;48;2;0;0;0m"
     #these dont work in dc formating
     ORANGE="\033[38;2;255;165;0m"
-    ORANGE = "\033[38;5;208m"
+    ORANGE="\033[38;5;208m"
 
 def formatedCurTime():
     """
@@ -46,23 +48,25 @@ def formatedCurTime():
 
 def getPrintColor(logType:str)->str:
     if logType in ["error"]:
-        return Colors.RED
+        return Colors.RED+Colors.NEGATIVE
     elif logType in ["warning"]:
-        return Colors.LIGHT_RED
+        return Colors.LIGHT_RED+Colors.FAINT
+    elif logType in ["warn_low"]:
+        return Colors.ORANGE+Colors.FAINT
     elif logType in ["debug"]:
         return Colors.YELLOW
     elif logType=="debug2":
-        return Colors.BROWN
+        return Colors.YELLOW+Colors.FAINT
     elif logType in ["log"]:
         return Colors.CYAN
+    elif logType=="log2":
+        return Colors.CYAN+Colors.FAINT
     elif logType in ["input"]:
         return Colors.PURPLE
-    elif logType=="log2":
-        return Colors.CYAN
     elif logType in ["info"]:
         return Colors.BLUE
     elif logType in ["info_ext"]:
-        return Colors.BLACK
+        return Colors.BLACK_ON_BLACK
     return ""
 
 def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str="\n"):
@@ -80,9 +84,28 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
             fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
         except Exception as e:
             break
+    newLineCount=0
+    while content[0]=="\n":
+        newLineCount+=1
+        content.removeprefix("\n")
     print(Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True,end=end)
 
 
 print("")
-
+if __name__=="__main__":
+    printLog("debug","AAAAA")
+    printLog("debug2","AAAAA")
+    print("")
+    printLog("error","AAAAA")
+    printLog("warning","AAAAA")
+    printLog("warn_low","AAAAA")
+    print("")
+    printLog("info","AAAAA")
+    printLog("info_ext","AAAAA")
+    print("")
+    printLog("log","AAAAA")
+    printLog("log2","AAAAA")
+    print("")
+    printLog("input","AAAAA")
+    input("\nPress ENTER to close...")
 
