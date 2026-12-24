@@ -78,12 +78,30 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
     extra+=Colors.BOLD
     fromFunction=""
     frame=inspect.currentframe()
-    for i in range(max(1,depth)):
-        try:
-            frame=frame.f_back
-            fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
-        except Exception as e:
-            break
+    if depth>0:
+        for i in range(depth):
+            try:
+                frame=frame.f_back
+                fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
+            except Exception as e:
+                break
+        fromFunction="->".join(reversed((fromFunction.split("<-"))))
+    elif depth<0:
+        for i in range(abs(depth)):
+            try:
+                frame=frame.f_back
+                fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
+            except Exception as e:
+                break
+    else:
+        i=0
+        while True:
+            try:
+                frame=frame.f_back
+                fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
+                i+=1
+            except Exception as e:
+                break
     newLines=""
     while content[0]=="\n":
         newLines+="\n"
@@ -95,19 +113,30 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
 
 print("")
 if __name__=="__main__":
-    printLog("debug","AAAAA")
-    printLog("debug2","AAAAA")
-    print("")
-    printLog("error","AAAAA")
-    printLog("warning","AAAAA")
-    printLog("warn_low","AAAAA")
-    print("")
-    printLog("info","AAAAA")
-    printLog("info_ext","AAAAA")
-    print("")
-    printLog("log","AAAAA")
-    printLog("log2","AAAAA")
-    print("")
-    printLog("input","AAAAA")
-    input("\nPress ENTER to close...")
+    def funcForDepth1():
+        def funcForDepth2():
+            def funcForDepth3():
+                test="Test text to test color and indentation. Also to demonstrate"
+                ca=False
+                for i in range(9):
+                    printLog("debug",test,colorAll=ca,depth=i-4)
+                    printLog("debug2",test,colorAll=ca,depth=i-4)
+                    print("")
+                    printLog("error",test,colorAll=ca,depth=i-4)
+                    printLog("warning",test,colorAll=ca,depth=i-4)
+                    printLog("warn_low",test,colorAll=ca,depth=i-4)
+                    print("")
+                    printLog("info",test,colorAll=ca,depth=i-4)
+                    printLog("info_ext",test,colorAll=ca,depth=i-4)
+                    print("")
+                    printLog("log",test,colorAll=ca,depth=i-4)
+                    printLog("log2",test,colorAll=ca,depth=i-4)
+                    print("")
+                    printLog("input",test,colorAll=ca,depth=i-4)
+                    print("\n\n")
+                    ca=True
+            funcForDepth3()
+        funcForDepth2()
+    funcForDepth1()
+    input("Press ENTER to close...")
 
