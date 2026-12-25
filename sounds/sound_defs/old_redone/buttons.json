@@ -4,16 +4,9 @@
     "SOUNDS": [
         {
             "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\UI\\beep.wav",
-            "TIMES": 4,
-            "WAIT": 1,
-            "WAIT_BEFORE": 0.1,
-            "VOLUME": 1.0
-        },
-        {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\UI\\beep.wav",
-            "TIMES": 5,
-            "WAIT": 0,
-            "WAIT_BEFORE": 0,
+            "TIMES": 10,
+            "WAIT": "r0.05;1.0",
+            "WAIT_BEFORE": 0.0,
             "VOLUME": 1.0
         }
     ],

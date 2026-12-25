@@ -17,8 +17,8 @@
             "VOLUME":1
         }
     ],
-    "START":[-50,50],
-    "END":[-50,50],
+    "START":[-80,80],
+    "END":[-80,80],
     "SPEED":0,
     "WAIT_BEFORE_MOVE":0.0,
     "VOLUME":1

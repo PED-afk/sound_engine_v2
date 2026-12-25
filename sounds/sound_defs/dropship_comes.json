@@ -6,15 +6,26 @@
             "PATH": "sounds\\UNI\\machines\\vehicles\\dropship\\dropship_engine_distant_loop1.wav",
             "TIMES": 6,
             "WAIT": 0,
-            "WAIT_BEFORE": 0,
+            "WAIT_BEFORE": 2,
             "VOLUME": 1.0
         },
         {
             "PATH": "sounds\\UNI\\machines\\vehicles\\dropship\\dropship_engine_distant_loop1.wav",
             "TIMES": 6,
             "WAIT": 0,
-            "WAIT_BEFORE": 2,
+            "WAIT_BEFORE": 0,
             "VOLUME": 1.0
+        },
+        {
+            "PATH": "sounds\\UNI\\machines\\vehicles\\dropship\\dropship_engine_distant_loop1.wav",
+            "TIMES": 1,
+            "WAIT": 0,
+            "WAIT_BEFORE": 0,
+            "VOLUME": 1.0,
+            "WAIT_FOR_PREV":1,
+            "FADE":{
+                "OUT":0.5
+            }
         }
     ],
     "START": [

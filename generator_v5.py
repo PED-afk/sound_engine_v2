@@ -12,6 +12,7 @@ import random
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 
 import numpy as np
 import soundfile as sf
@@ -36,7 +37,7 @@ USE_SUBWOOFER=False       #Retained for compatibility; LFE remains empty
 SAMPLE_RATE=48000
 CHUNK_SIZE=1024
 
-DISTANCE_REFERENCE=25.0 #at this distance sound is at 50%
+DISTANCE_REFERENCE=15.0 #at this distance sound is at 50%
 SCREEN_TICK_INTERVAL=1/20
 
 
@@ -370,10 +371,7 @@ def _parse_wait(wait_value, definition_name):
                 return lower
             return ("random", lower, upper)
         except (TypeError, ValueError):
-            printLog(
-                "warning",
-                f"Invalid random wait in {definition_name}. Defaulting to 0.0.",
-            )
+            printLog("warning",f"Invalid random wait in {definition_name}. Defaulting to 0.0.")
             return 0.0
 
     return max(0.0, float(wait_value))
@@ -674,12 +672,18 @@ def generate_sound(definition_path: Path, lang: str="eng"):
         with actives_lock:
             actives["OC"][definition_path.name]=0.7
 
+        def formatedCurTime():
+            """
+            Returns the current time in Year-Month-Day Hour:Minute:Second format
+            """
+            return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         metadata={
             "NAME": name,
             "PATH": str(output_path),
             "SUBTITLE": subtitle,
             "LENGTH": float(total_duration),
             "GEN_VERSION":CUR_GEN_VERSION,
+            "GEN_TIME":formatedCurTime(),
         }
 
         metadata_path=PLAYABLES_DIR/f"{name}.json"

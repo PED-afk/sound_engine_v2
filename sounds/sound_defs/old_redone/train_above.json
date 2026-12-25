@@ -4,7 +4,7 @@
     "SOUNDS": [
         {
             "PATH": "sounds\\UNI\\machines\\vehicles\\train\\train_wheels_overhead_loop1.wav",
-            "TIMES": 1,
+            "TIMES": 10,
             "WAIT": 0,
             "WAIT_BEFORE": 0,
             "VOLUME": 1.0
