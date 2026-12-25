@@ -16,8 +16,9 @@ import warnings
 warnings.filterwarnings("ignore", category=UserWarning, module="pygame.pkgdata")
 
 from classes.display import Display
-from classes.sound import Sound
+from classes.sound_v2 import Sound
 from json_manipulator import save_json, load_json
+from own_print import printLog
 
 def find_matching_indexes(sounds:list[str], query:str) -> list:
     """
@@ -120,10 +121,6 @@ def main():
     save_json(ROOTPATH / "data"  / "subtitles.json",{})
     save_json(ROOTPATH / "data"  / "run.json",{"run":1})
     save_json(ROOTPATH / "data"  / "u.json",{"u":UPDATE_INTERVAL})
-    subprocess.Popen([sys.executable, SECOND_MAIN],start_new_session=True)
-
-
-    display=Display(size=[1500,800],frame=True,name="MAIN")
     
     run=True
     subtitles={}
@@ -133,19 +130,42 @@ def main():
     soundNames=list(sounds.keys())
 
     soundPaths={}
+    c=0
+    m=6
+    cc=0
     for sn in soundNames:
         soundPaths[sn]=sounds[sn]["PATH"]
+        dots="."*(cc%3+1)
+        if c%m==0:
+            cc+=1
+        printLog("log",f"Loading sounds{dots}",end="\r")
+        c+=1
+    printLog("log","Sounds loaded!")
+    del c
+    del cc
+    del m
+    
     SoundE=Sound(soundPaths)
     del soundPaths
 
     SoundE.listAudioDevices()
-    #SoundE.testDevice=int(input("Choose a device to use for the quick listen feature. (the number of the device): "))
-    SoundE.testDevice=12
+    printLog("input","Choose a device to use for the quick listen feature. (the number of the device; leave empty to use system default): ",end="")
+    temp=input("")
+    SoundE.testDevice=(int(temp) if (temp!="" and temp.isnumeric()) else None)
+    SoundE.testDevice=25
+    printLog("input","Choose a device to use for normal sound playing (the number of the device; leave empty to use system default): ",end="")
+    temp=input("")
+    SoundE.output_device=(int(temp) if (temp!="" and temp.isnumeric()) else None)
+    del temp
     rShiftLock=False
     
     typedStr=""
 
     lastTime=time.time()
+    
+    
+    display=Display(size=[1500,800],frame=True,name="MAIN")
+    subprocess.Popen([sys.executable, SECOND_MAIN],start_new_session=True)
 
     while run:
         matched=find_matching_indexes(soundNames,typedStr)

@@ -34,6 +34,7 @@ class Colors:
     END="\033[0m"
 
     #own finds
+    CLEAR="\033[K"
     BLACK_ON_BLACK="\033[30;40m"
     BLACK_ON_BLACK="\033[38;2;0;0;0;48;2;0;0;0m"
     #these dont work in dc formating
@@ -108,7 +109,7 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
         content=content.removeprefix("\n")
     if newLines!="":
         print(newLines)
-    print(Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True,end=end)
+    print(Colors.CLEAR+Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True,end=end)
 
 
 print("")

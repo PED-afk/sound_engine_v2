@@ -4,6 +4,8 @@ import soundfile as sf
 import numpy as np
 import threading
 
+from own_print import printLog
+
 
 class Sound:
     def __init__(self, soundFiles: dict, outputDevice=None):
@@ -21,6 +23,9 @@ class Sound:
         self.testChannels=1
 
         # Cache all audio files in memory
+        c=0
+        m=1
+        cc=0
         for sound_name, file_path in soundFiles.items():
             audio, sample_rate=sf.read(
                 file_path,
@@ -33,6 +38,12 @@ class Sound:
                 "sample_rate": sample_rate,
                 "channels": audio.shape[1]
             }
+            dots="."*(cc%3+1)
+            if c%m==0:
+                cc+=1
+            printLog("log",f"Caching sounds{dots}",end="\r")
+        c+=1
+        printLog("log","Sounds cached!")
             
     def _downmix(self, audio, channels):
         """
@@ -137,7 +148,4 @@ class Sound:
 
         for i, device in enumerate(devices):
             if device["max_output_channels"] > 0:
-                print(
-                    f"[{i}] {device['name']} "
-                    f"(output channels: {device['max_output_channels']})"
-                )
+                print(f"[{i}] {device['name']} (output channels: {device['max_output_channels']})")
