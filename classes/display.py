@@ -3,6 +3,7 @@
 
 import pygame
 from pygame.locals import *
+#from own_print import printLog
 
 class Display:
     def __init__(self,size:list[int]=[800,600],frame:bool=False,sizable:bool=False,name:str="EMPTY",screenDef:dict={"BG":(10,10,10),"LC":(255,255,255),"CR":((0,0,0),(255,255,255))}):
@@ -36,7 +37,7 @@ class Display:
 
     
     def __drawScreen(self,stuff,boldFirst:bool=False):
-        def listView(text,alphaIsColor:bool=False):
+        def listView(text:list | dict,alphaIsColor:bool=False,pos:list[int]=None,popDir:int=-1):
             def interpolate_tuple(tuples:tuple[tuple], factor:float):
                 n = len(tuples)
                 position = factor * (n - 1)
@@ -51,9 +52,12 @@ class Display:
                     a + (b - a) * local_factor
                     for a, b in zip(tuples[index], tuples[index + 1])
                 )
-            line_height=font.get_linesize()
-            screen_width, screen_height=self.__screen.get_size()
-            y=screen_height-line_height
+            #line_height=font.get_linesize()
+            #screen_width, screen_height=self.__screen.get_size()
+            if pos is None:
+                pos=[0,screen_height-line_height]
+            y=pos[1]
+            x=pos[0]
             alphas=[]
             if isinstance(text,dict):
                 alphas=list(text.values())
@@ -79,14 +83,14 @@ class Display:
                 
                 if not alphaIsColor:
                     rendered_text.set_alpha(int(min(1.0,cur_alp) * 255))
-                self.__screen.blit(rendered_text, (self.__margins[0], y-self.__margins[0]))
-                y-=line_height
+                self.__screen.blit(rendered_text, (x+self.__margins[0], y-self.__margins[0]))
+                y+=line_height*popDir
 
         def presets(d:dict):
             """d format: {"NAME":"Train","SOUNDS":()}"""
             #print(d)
-            line_height=font.get_linesize()
-            screen_width, screen_height=self.__screen.get_size()
+            #line_height=font.get_linesize()
+            #screen_width, screen_height=self.__screen.get_size()
             y=line_height
             x=screen_width-len(max(d["SOUNDS"], key=len))*line_height
             for i in range(len(d["SOUNDS"])):
@@ -103,10 +107,24 @@ class Display:
         font_bold=pygame.font.Font(None,fontSize)
         font_bold.set_bold(True)
         
+        line_height=font.get_linesize()
+        screen_width, screen_height=self.__screen.get_size()
+        
         for key,sub in stuff.items():
             if key=="O": #original list
                 listView(sub)
+            if key=="OC": #colored list
+                listView(sub,alphaIsColor=True)
             if key=="P": #presets
                 presets(sub)
-            if key=="OC": #original list
-                listView(sub,alphaIsColor=True)
+            if key=="C": #currently playing
+                if len(sub)!=0:
+                    listView(["","Currently playing."]+list(set(sub)),pos=[screen_width-self.__margins[0]-(len(max(sub, key=len))*line_height),screen_height//3],popDir=1)
+                
+                
+                
+
+if __name__ == "__main__":
+    d=Display(frame=True)
+    while True:
+        d.tick({"O":["test","list","sounds"],"P":{"NAME":"Train","SOUNDS":("A","B")},"C":["playing","list","sounds"]},True)

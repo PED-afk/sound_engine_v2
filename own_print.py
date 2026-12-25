@@ -73,6 +73,8 @@ def getPrintColor(logType:str)->str:
 def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str="\n"):
     """
     """
+    if not content:
+        return
     if logType not in ["error","log2"]:
         pass#return
     extra=getPrintColor(logType)

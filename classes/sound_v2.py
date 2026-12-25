@@ -22,6 +22,7 @@ class Sound:
         self.output_device=outputDevice
         self.testDevice=None
         self.testChannels=1
+        self.__stoped=[]
 
         #Streaming configuration
         self.chunk_size=8192
@@ -75,18 +76,14 @@ class Sound:
             channels=self.testChannels
 
         with self.lock:
-            #Stop an existing instance with the same name
-            if sound_name in self.active_streams:
-                self._stop_locked(sound_name)
-
-            stream=sd.OutputStream(
+            stream = sd.OutputStream(
                 samplerate=sound["sample_rate"],
                 channels=channels,
                 dtype="float32",
                 device=selected_device
             )
             stream.start()
-            self.active_streams[sound_name]=stream
+            self.active_streams.setdefault(sound_name, []).append(stream)
 
             def playback():
                 try:
@@ -112,9 +109,13 @@ class Sound:
                 except Exception as e:
                     printLog("error",f"Error playing sound '{sound_name}': {e}")
                 finally:
+                    self.__stoped.append(sound_name)
                     with self.lock:
-                        if self.active_streams.get(sound_name) is stream:
-                            del self.active_streams[sound_name]
+                        streams=self.active_streams.get(sound_name)
+                        if streams and stream in streams:
+                            streams.remove(stream)
+                            if not streams:
+                                del self.active_streams[sound_name]
                     try:
                         stream.stop()
                         stream.close()
@@ -125,8 +126,9 @@ class Sound:
             thread.start()
 
     def _stop_locked(self, sound_name: str):
-        stream=self.active_streams.pop(sound_name, None)
-        if stream is not None:
+        streams=self.active_streams.pop(sound_name, [])
+        for stream in streams:
+            self.__stoped.append(sound_name)
             try:
                 stream.abort()
                 stream.close()
@@ -141,7 +143,7 @@ class Sound:
     def stop_all(self):
         """Stop all currently playing sounds."""
         with self.lock:
-            for sound_name in list(self.active_streams):
+            for sound_name in list(self.active_streams.keys()):
                 self._stop_locked(sound_name)
 
     @staticmethod
@@ -151,3 +153,10 @@ class Sound:
         for i, device in enumerate(devices):
             if device["max_output_channels"] > 0:
                 print(f"[{i}] {device['name']} (output channels: {device['max_output_channels']})")
+
+    def getStopedSounds(self) -> list[str]:
+        temp=self.__stoped
+        self.__stoped=[]
+        return temp
+
+

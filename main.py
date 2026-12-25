@@ -115,6 +115,7 @@ def main():
                 fade=FADE_START_VAL
                 fade=sounds[soundName]["LENGTH"]+FADE_START_TIME
                 subtitles={sounds[soundName]["SUBTITLE"]:fade,**subtitles}
+                playing.append(soundName)
         else:
             activePreset=id
     activePreset=0
@@ -124,6 +125,7 @@ def main():
     
     run=True
     subtitles={}
+    playing=[]
     selectedIndex=0
 
     sounds=load_json_files(DEFINITIONS_DIR)
@@ -172,7 +174,11 @@ def main():
         matched.reverse()
         clippedMatched=matched[selectedIndex:]
         clippedMatched.insert(0,typedStr)
-        run=display.tick({"O":clippedMatched,"P":PRESETS[activePreset]},True)
+        stoped=SoundE.getStopedSounds()
+        for s in stoped:
+            if s in playing:
+                playing.remove(s)
+        run=display.tick({"O":clippedMatched,"P":PRESETS[activePreset],"C":playing},True)
         if time.time()%UPDATE_INTERVAL<UPDATE_INTERVAL_ERROR:
             el=time.time()-lastTime
             lastTime=time.time()
@@ -206,6 +212,7 @@ def main():
                         fade=FADE_START_VAL
                         fade=sounds[soundName]["LENGTH"]+FADE_START_TIME
                         subtitles={sounds[soundName]["SUBTITLE"]:fade,**subtitles}
+                        playing.append(soundName)
                         typedStr=""
                 elif e.key==pygame.K_DELETE: #stop all sound
                     SoundE.stop_all()
