@@ -10,8 +10,8 @@
             "VOLUME": 1.0
         }
     ],
-    "DIST":50,
+    "DIST":100,
     "SPEED": 30,
     "WAIT_BEFORE_MOVE": 0,
-    "VOLUME": 1.0
+    "VOLUME": 3.0
 }

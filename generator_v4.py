@@ -17,7 +17,7 @@ import soundfile as sf
 from scipy.signal import resample_poly
 
 from own_print import printLog
-from classes.display import Display
+from classes.display_v1 import Display
 
 
 # ============================================================
@@ -26,9 +26,9 @@ from classes.display import Display
 
 ROOTPATH=Path(__file__).resolve().parent
 
-DEFINITIONS_DIR=ROOTPATH / "sounds" / "sound_defs"
-REDEFINITIONS_DIR=DEFINITIONS_DIR / "old_redone"
-PLAYABLES_DIR=ROOTPATH / "sounds" / "playables"
+DEFINITIONS_DIR=ROOTPATH/"sounds"/"sound_defs"
+REDEFINITIONS_DIR=DEFINITIONS_DIR/"old_redone"
+PLAYABLES_DIR=ROOTPATH/"sounds"/"playables"
 
 
 # ============================================================
@@ -56,17 +56,17 @@ SPEAKERS=[
 LFE_CHANNEL=4
 """
 
-SCREEN_TICK_INTERVAL=1 / 20
+SCREEN_TICK_INTERVAL=1/20
 
 
 def get_output_channels():
     if OUTPUT_LAYOUT=="4.1":
-        return ["FL", "FR", "RL", "RR", "LFE"]
+        return ["FL", "FR", "LFE", "RL", "RR"]
 
     if OUTPUT_LAYOUT=="5.1":
         if USE_CENTER:
-            return ["FL", "FR", "C", "RL", "RR", "LFE"]
-        return ["FL", "FR", "RL", "RR", "LFE"]
+            return ["FL", "FR", "C", "LFE", "RL", "RR"]
+        return ["FL", "FR", "C", "LFE", "RL", "RR"]
 
     raise ValueError(f"Unsupported output layout: {OUTPUT_LAYOUT}")
 
@@ -74,11 +74,11 @@ def get_output_channels():
 def get_spatial_gains(position):
     """Return normalized speaker gains for one x/y position."""
     x, y=position
-    x=float(np.clip(x / 100.0, -1.0, 1.0))
-    y=float(np.clip(y / 100.0, -1.0, 1.0))
+    x=float(np.clip(x/100.0, -1.0, 1.0))
+    y=float(np.clip(y/100.0, -1.0, 1.0))
 
-    right=(x+1.0) / 2.0
-    front=(y+1.0) / 2.0
+    right=(x+1.0)/2.0
+    front=(y+1.0)/2.0
 
     gains={
         "FL": (1.0-right) * front,
@@ -97,14 +97,14 @@ def get_spatial_gains(position):
 
     power=sum(value * value for value in gains.values())
     if power > 0.0:
-        scale=1.0 / math.sqrt(power)
+        scale=1.0/math.sqrt(power)
         gains={key: value * scale for key, value in gains.items()}
 
     return gains
 
 
 # ============================================================
-# PATH / AUDIO HELPERS
+# PATH/AUDIO HELPERS
 # ============================================================
 
 def resolve_path(path_string: str) -> Path:
@@ -113,7 +113,7 @@ def resolve_path(path_string: str) -> Path:
     path=Path(normalized)
 
     if not path.is_absolute():
-        path=ROOTPATH / path
+        path=ROOTPATH/path
 
     return path.resolve()
 
@@ -161,7 +161,7 @@ def get_audio_choices(path: Path) -> list[Path]:
 
 
 # ============================================================
-# POSITION / SPATIAL AUDIO
+# POSITION/SPATIAL AUDIO
 # ============================================================
 
 def get_position(
@@ -197,19 +197,19 @@ def get_position(
     if distance==0 or speed <= 0:
         return start_array
 
-    travel_time=distance / speed
-    progress=min(elapsed / travel_time, 1.0)
+    travel_time=distance/speed
+    progress=min(elapsed/travel_time, 1.0)
     return start_array+direction * progress
 
 
 def spatial_gains(position):
     """Legacy four-speaker bilinear panning helper."""
     x, y=position
-    x=float(np.clip(x / 100.0, -1.0, 1.0))
-    y=float(np.clip(y / 100.0, -1.0, 1.0))
+    x=float(np.clip(x/100.0, -1.0, 1.0))
+    y=float(np.clip(y/100.0, -1.0, 1.0))
 
-    right=(x+1.0) / 2.0
-    front=(y+1.0) / 2.0
+    right=(x+1.0)/2.0
+    front=(y+1.0)/2.0
 
     return np.array([
         (1.0-right) * front,
@@ -222,7 +222,7 @@ def spatial_gains(position):
 def distance_gain(position):
     """Distance attenuation, with a faint sound at 100 units."""
     distance=np.linalg.norm(position)
-    return 1.0 / (1.0+(distance / DISTANCE_REFERENCE) ** 2)
+    return 1.0/(1.0+(distance/DISTANCE_REFERENCE) ** 2)
 
 
 def _positions_for_frames(
@@ -238,7 +238,7 @@ def _positions_for_frames(
     Vectorized equivalent of get_position() for a set of sample frames.
     The returned values are reused for every sound mixed into this frame range.
     """
-    times=frame_indices.astype(np.float64) / SAMPLE_RATE
+    times=frame_indices.astype(np.float64)/SAMPLE_RATE
     elapsed=times-move_start
 
     if orbit_mode:
@@ -260,8 +260,8 @@ def _positions_for_frames(
     if distance==0.0 or speed <= 0.0:
         return np.broadcast_to(start_array, (len(times), 2)).copy()
 
-    travel_time=distance / speed
-    progress=np.clip(elapsed / travel_time, 0.0, 1.0)
+    travel_time=distance/speed
+    progress=np.clip(elapsed/travel_time, 0.0, 1.0)
     progress[times <= move_start]=0.0
     return start_array[None, :]+progress[:, None] * direction[None, :]
 
@@ -294,11 +294,11 @@ def _spatial_coefficients(
         orbit_distance,
     )
 
-    x=np.clip(positions[:, 0] / 100.0, -1.0, 1.0)
-    y=np.clip(positions[:, 1] / 100.0, -1.0, 1.0)
+    x=np.clip(positions[:, 0]/100.0, -1.0, 1.0)
+    y=np.clip(positions[:, 1]/100.0, -1.0, 1.0)
 
-    right=(x+1.0) / 2.0
-    front=(y+1.0) / 2.0
+    right=(x+1.0)/2.0
+    front=(y+1.0)/2.0
 
     fl=(1.0-right) * front
     fr=right * front
@@ -316,7 +316,7 @@ def _spatial_coefficients(
     power=fl * fl+fr * fr+rl * rl+rr * rr+center * center
     scale=np.ones_like(power)
     valid=power > 0.0
-    scale[valid]=1.0 / np.sqrt(power[valid])
+    scale[valid]=1.0/np.sqrt(power[valid])
 
     speaker_gains={
         "FL": fl * scale,
@@ -328,8 +328,8 @@ def _spatial_coefficients(
     }
 
     distances=np.linalg.norm(positions, axis=1)
-    attenuation=1.0 / (
-        1.0+(distances / DISTANCE_REFERENCE) ** 2
+    attenuation=1.0/(
+        1.0+(distances/DISTANCE_REFERENCE) ** 2
     )
 
     coefficients=np.column_stack([
@@ -341,7 +341,7 @@ def _spatial_coefficients(
 
 
 # ============================================================
-# JSON PROCESSING / MIXING
+# JSON PROCESSING/MIXING
 # ============================================================
 
 def generate_sound(definition_path: Path, lang: str="eng"):
@@ -504,7 +504,7 @@ def generate_sound(definition_path: Path, lang: str="eng"):
                     printLog("error", f"Could not load {selected_path}: {exc}")
                     continue
 
-                sound_duration=len(audio) / SAMPLE_RATE
+                sound_duration=len(audio)/SAMPLE_RATE
                 scheduled.append({
                     "audio": audio,
                     "start_time": play_time,
@@ -544,7 +544,7 @@ def generate_sound(definition_path: Path, lang: str="eng"):
                -np.asarray(start, dtype=float)
             )
             travel_time=(
-                travel_distance / speed
+                travel_distance/speed
                 if speed > 0
                 else float("inf")
             )
@@ -650,13 +650,13 @@ def generate_sound(definition_path: Path, lang: str="eng"):
 
                 if fade_in_frames > 0:
                     fade_in_gain=np.minimum(
-                        sample_indices / fade_in_frames, 1.0
+                        sample_indices/fade_in_frames, 1.0
                     )
                     envelope *= fade_in_gain.astype(np.float32)
 
                 if fade_out_frames > 0:
                     fade_out_gain=np.minimum(
-                        (len(audio) - sample_indices) / fade_out_frames,
+                        (len(audio) - sample_indices)/fade_out_frames,
                         1.0,
                     )
                     envelope *= fade_out_gain.astype(np.float32)
@@ -678,7 +678,7 @@ def generate_sound(definition_path: Path, lang: str="eng"):
 
         # Save WAV.
         PLAYABLES_DIR.mkdir(parents=True, exist_ok=True)
-        output_path=(PLAYABLES_DIR / f"{name}.wav").resolve()
+        output_path=(PLAYABLES_DIR/f"{name}.wav").resolve()
 
         sf.write(
             output_path,
@@ -696,7 +696,7 @@ def generate_sound(definition_path: Path, lang: str="eng"):
             "LENGTH": float(total_duration),
         }
 
-        metadata_path=PLAYABLES_DIR / f"{name}.json"
+        metadata_path=PLAYABLES_DIR/f"{name}.json"
         with open(metadata_path, "w", encoding="utf-8") as file:
             json.dump(metadata, file, indent=4, ensure_ascii=False)
         with actives_lock:
@@ -812,9 +812,15 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
 
     printLog("log", "Finished generating playables.")
 
-
 if __name__=="__main__":
-    printLog("log","Running generator version 3.")
+    printLog("log","Running generator version 4.")
+    import subprocess
+    import sys
+    printLog("log","Newer version available. Switching to generator v5.")
+    ROOTPATH = Path(__file__).resolve().parent
+    NEXT=ROOTPATH/"generator_v5.py"
+    subprocess.Popen([sys.executable, NEXT],start_new_session=True)
+    exit()
     
     doEng=True
     genThis=[True,True]
@@ -838,7 +844,7 @@ if __name__=="__main__":
     if elapsed < 60:
         display_time=elapsed
         time_unit="s"
-    elif elapsed / 60 < 60:
+    elif elapsed/60 < 60:
         display_time=elapsed/60
         time_unit="min"
     else:

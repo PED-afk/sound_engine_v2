@@ -14,11 +14,11 @@
             "TIMES":4,
             "WAIT":0,
             "WAIT_BEFORE":2,
-            "VOLUME":1
+            "VOLUME":0.5
         }
     ],
-    "START":[100,80],
-    "END":[-100,-80],
+    "START":[40,-100],
+    "END":[40,100],
     "SPEED":20,
     "WAIT_BEFORE_MOVE":2.0,
     "VOLUME":1
