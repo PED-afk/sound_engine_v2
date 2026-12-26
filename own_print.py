@@ -81,21 +81,15 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
     extra+=Colors.BOLD
     fromFunction=""
     frame=inspect.currentframe()
-    if depth>0:
-        for i in range(depth):
-            try:
-                frame=frame.f_back
-                fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
-            except Exception as e:
-                break
-        fromFunction="->".join(reversed((fromFunction.split("<-"))))
-    elif depth<0:
+    if depth!=0:
         for i in range(abs(depth)):
             try:
                 frame=frame.f_back
                 fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
             except Exception as e:
                 break
+        if depth>0:
+            fromFunction="->".join(reversed((fromFunction.split("<-"))))
     else:
         i=0
         while True:
