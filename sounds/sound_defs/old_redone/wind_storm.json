@@ -3,7 +3,7 @@
     "SUBTITLE": "*strong wind*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\ambiance\\wind\\wind_hit3.wav",
+            "PATH": "sounds\\UNI\\ambiance\\wind\\hit\\",
             "TIMES": 4,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

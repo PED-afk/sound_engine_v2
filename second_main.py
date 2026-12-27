@@ -17,10 +17,9 @@ UPDATE_INTERVAL=load_json(ROOTPATH / "data"  / "u.json")["u"]
 UPDATE_INTERVAL_ERROR=UPDATE_INTERVAL/10
 
 def main():
-    return
     run=1
     subtitles={}
-    display=Display(size=[1000,700],frame=True,sizable=True,name="Subtitles",screenDef={"BG":(10,10,10),"LC":(255,255,255)})
+    display=Display(size=[1000,700],frame=True,sizable=True,name="Subtitles",screenDef={"BG":(10,10,10),"LC":(255,255,255),"CR":()})
     while run==1:
         if (time.time() - UPDATE_INTERVAL / 2) % UPDATE_INTERVAL <UPDATE_INTERVAL_ERROR:
             try:

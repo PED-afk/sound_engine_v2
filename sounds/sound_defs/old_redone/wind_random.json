@@ -3,7 +3,7 @@
     "SUBTITLE": "*wind*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\ambiance\\wind\\wind_snippet5.wav",
+            "PATH": "sounds\\UNI\\ambiance\\wind\\snipets\\",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

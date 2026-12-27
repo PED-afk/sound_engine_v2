@@ -18,8 +18,10 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 
-from own_print import printLog
 from classes.display_v1 import Display
+from logPrinter.logPrinter import Logger
+from constants import IGNORE_LOG_TYPES
+logger=Logger(IGNORE_LOG_TYPES)
 
 
 ROOTPATH=Path(__file__).resolve().parent
@@ -795,9 +797,6 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
 
 
 if __name__=="__main__":
-    from logPrinter.logPrinter import Logger
-    from constants import IGNORE_LOG_TYPES
-    logger=Logger(IGNORE_LOG_TYPES)
     CUR_GEN_VERSION=5
     logger.printLog("log", f"Running generator version {CUR_GEN_VERSION}.")
     

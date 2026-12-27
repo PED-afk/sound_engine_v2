@@ -51,6 +51,7 @@ class Sound:
 
     
     def play(self, sound_name: str, device=None):
+        logger.printLog("log",f"Playing sound {sound_name}")
         if sound_name not in self.sounds:
             raise ValueError(f"Unknown sound: {sound_name}")
 
@@ -71,6 +72,8 @@ class Sound:
                 dtype="float32",
                 device=selected_device
             )
+            logger.printLog("info",stream.device)
+            logger.printLog("info",type(stream.device))
             stream.start()
             self.active_streams.setdefault(sound_name, []).append(stream)
 
@@ -96,8 +99,8 @@ class Sound:
                                 audio=audio[:, :output_channels]
                             audio=np.ascontiguousarray(audio, dtype=np.float32)
                             stream.write(audio)
-                except sd.PortAudioError:
-                    pass
+                except sd.PortAudioError as e:
+                    logger.printLog("error",f"PortAudioError: {e}")
                 except Exception as e:
                     logger.printLog("error",f"Error playing sound '{sound_name}': {e}")
                 finally:

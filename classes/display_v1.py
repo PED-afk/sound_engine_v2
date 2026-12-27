@@ -5,7 +5,7 @@ import pygame
 from pygame.locals import *
 
 class Display:
-    def __init__(self,size:list[int]=[800,600],frame:bool=False,sizable:bool=False,name:str="EMPTY",screenDef:dict={"BG":(10,10,10),"LC":(255,255,255),"CR":((0,0,0),(255,255,255))}):
+    def __init__(self,size:list[int]=[800,600],frame:bool=False,sizable:bool=False,name:str="EMPTY",screenDef:dict={"BG":(10,10,10),"LC":(255,255,255),"CR":((0,0,0),(255,255,255))},fontSize:int=30):
         pygame.init()
         self.__defWindowSize=size
         self.__margins=[30,30]
@@ -17,6 +17,7 @@ class Display:
         self.__BGColor=screenDef["BG"]
         self.__letterColor=screenDef["LC"]
         self.__colorRange=screenDef["CR"]
+        self.fontSize=fontSize
 
         
     def getEvents(self):
@@ -101,9 +102,8 @@ class Display:
         
         self.__screen.fill(self.__BGColor)
 
-        fontSize=20
-        font=pygame.font.Font(None,fontSize)
-        font_bold=pygame.font.Font(None,fontSize)
+        font=pygame.font.Font(None,self.fontSize)
+        font_bold=pygame.font.Font(None,self.fontSize)
         font_bold.set_bold(True)
         
         line_height=font.get_linesize()

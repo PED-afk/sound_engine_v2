@@ -3,7 +3,7 @@
     "SUBTITLE": "*wind deep whistle*",
     "SOUNDS": [
         {
-            "PATH": "d:\\\\Python_Projects\\\\sound_engine_v2\\\\sounds\\UNI\\ambiance\\wind\\wind_moan4.wav",
+            "PATH": "sounds\\UNI\\ambiance\\wind\\moan\\",
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,

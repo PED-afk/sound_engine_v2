@@ -155,10 +155,11 @@ def main():
     logger.printLog("input","Choose a device to use for the quick listen feature. (the number of the device; leave empty to use system default): ",end="")
     temp=input("")
     SoundE.testDevice=(int(temp) if (temp!="" and temp.isnumeric()) else None)
-    SoundE.testDevice=25
+    logger.printLog("info",f"Selected test output device: {SoundE.testDevice}, type: {type(SoundE.testDevice)}")
     logger.printLog("input","Choose a device to use for normal sound playing (the number of the device; leave empty to use system default): ",end="")
     temp=input("")
     SoundE.output_device=(int(temp) if (temp!="" and temp.isnumeric()) else None)
+    logger.printLog("info",f"Selected output device: {SoundE.output_device}, type: {type(SoundE.output_device)}")
     del temp
     rShiftLock=False
     scrollHeld={
