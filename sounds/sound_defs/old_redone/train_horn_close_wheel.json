@@ -7,7 +7,7 @@
             "TIMES": 1,
             "WAIT": 0,
             "WAIT_BEFORE": 0,
-            "VOLUME": 1.0
+            "VOLUME": 0.75
         },
         {
             "PATH": "sounds\\UNI\\machines\\vehicles\\train\\train_wheels_loop1.wav",

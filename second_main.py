@@ -30,7 +30,7 @@ def main():
                 run=load_json(ROOTPATH / "data"  / "run.json")["run"]
             except Exception as e:
                 print("second can't read 2\nrace condition\n")
-        display.tick({"O":subtitles})
+        display.tick({"O":subtitles},second=True)
 
 
 if __name__ == "__main__":

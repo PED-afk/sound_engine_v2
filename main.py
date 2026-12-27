@@ -68,8 +68,6 @@ def update_fadeouts(subt: dict, el:float) -> dict:
         new_alpha=alp-FADE_SPEED
         if new_alpha>0.0:
             new_subt[text]=new_alpha
-        else:
-            new_subt[text]=0.0
     return new_subt
 
 UPDATE_INTERVAL=0.1
@@ -78,10 +76,10 @@ UPDATE_INTERVAL_ERROR=UPDATE_INTERVAL/10
 
 
 FADE_START_TIME=10
-FADE_TIME=5
+FADE_TIME=1
 FADE_START_VAL=1.1
 
-FADE_SPEED=UPDATE_INTERVAL/FADE_TIME
+FADE_SPEED=UPDATE_INTERVAL+UPDATE_INTERVAL_ERROR
 
 
 
@@ -96,7 +94,7 @@ PRESETS={
     4:{"NAME":"Antlion boss 2","SOUNDS":("cave_alarm_D1","cave_alarm_D2","cave_alarm_D3",)},
     5:{"NAME":"Antlion nest","SOUNDS":("amb_antlion_nest","antlion_guardian","antlion_worker","antlion","antlion_grub","antlion_grub_die")},
     6:{"NAME":"Ambiances","SOUNDS":("amb_forest_0","amb_antlion_nest_0","amb_cave_0")},
-    7:{"NAME":"","SOUNDS":()},
+    7:{"NAME":"Vorts","SOUNDS":("vort_call_fail","vort_call_suc_0","vort_call_suc_1","vort_call_suc_2")},
     8:{"NAME":"","SOUNDS":()},
     9:{"NAME":"","SOUNDS":()}
 }
@@ -114,7 +112,7 @@ def main():
             if soundName:
                 SoundE.play(soundName)
                 fade=FADE_START_VAL
-                fade=sounds[soundName]["LENGTH"]+FADE_START_TIME
+                fade=max(sounds[soundName]["LENGTH"],FADE_START_TIME)+FADE_TIME
                 subtitles={sounds[soundName]["SUBTITLE"]:fade,**subtitles}
                 playing.append(soundName)
         else:
@@ -222,7 +220,7 @@ def main():
                     if soundName:
                         SoundE.play(soundName)
                         fade=FADE_START_VAL
-                        fade=sounds[soundName]["LENGTH"]+FADE_START_TIME
+                        fade=max(sounds[soundName]["LENGTH"],FADE_START_TIME)+FADE_TIME
                         subtitles={sounds[soundName]["SUBTITLE"]:fade,**subtitles}
                         playing.append(soundName)
                         typedStr=""

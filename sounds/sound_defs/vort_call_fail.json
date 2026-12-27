@@ -1,0 +1,18 @@
+{
+    "NAME": "vort_call_fail",
+    "SUBTITLE": "*Vortigaunt help call*",
+    "SOUNDS": [
+        {
+            "PATH":"sounds\\UNI\\creatures\\vortigaunt\\call\\ol01_vortcall01.wav",
+            "TIMES":1,
+            "WAIT":0,
+            "WAIT_BEFORE":0,
+            "VOLUME":1
+        }
+    ],
+    "START":[0,0],
+    "END":[80,80],
+    "SPEED":99999,
+    "WAIT_BEFORE_MOVE":5.0,
+    "VOLUME":1
+}

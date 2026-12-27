@@ -23,7 +23,7 @@ class Display:
     def getEvents(self):
         return self.__pygameEvents
 
-    def tick(self,stuff:dict,boldFirst:bool=False) -> bool:
+    def tick(self,stuff:dict,boldFirst:bool=False,second:bool=False) -> bool:
         self.__pygameEvents=pygame.event.get()
         for e in self.__pygameEvents:
             if e.type == QUIT:
@@ -31,12 +31,12 @@ class Display:
             if e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE:
                 return False
 
-        self.__drawScreen(stuff,boldFirst)
+        self.__drawScreen(stuff,boldFirst,second)
         pygame.display.update()
         return True
 
     
-    def __drawScreen(self,stuff,boldFirst:bool=False):
+    def __drawScreen(self,stuff,boldFirst:bool=False,second:bool=False):
         def listView(text:list | dict,alphaIsColor:bool=False,pos:list[int]=None,popDir:int=-1):
             def interpolate_tuple(tuples:tuple[tuple], factor:float):
                 n = len(tuples)
@@ -92,11 +92,11 @@ class Display:
             #line_height=font.get_linesize()
             #screen_width, screen_height=self.__screen.get_size()
             y=line_height
-            x=screen_width-len(max(d["SOUNDS"], key=len))*line_height
+            x=screen_width-(len(max(d["SOUNDS"], key=len))+len("[0] "))*line_height
             for i in range(len(d["SOUNDS"])):
                 if i>8:
                     break
-                rendered_text=font.render(str(f"[{i+1}]"+d["SOUNDS"][i]), True, self.__letterColor)
+                rendered_text=font.render(str(f"[{i+1}] "+d["SOUNDS"][i]), True, self.__letterColor)
                 self.__screen.blit(rendered_text, (x-self.__margins[0], y+self.__margins[0]))
                 y+=line_height*1
         
@@ -111,7 +111,10 @@ class Display:
         
         for key,sub in stuff.items():
             if key=="O": #original list
-                listView(sub)
+                if second:
+                    listView(sub,pos=[self.__margins[0],self.__margins[1]+2*line_height],popDir=1)
+                else:
+                    listView(sub)
             if key=="OC": #colored list
                 listView(sub,alphaIsColor=True)
             if key=="P": #presets
