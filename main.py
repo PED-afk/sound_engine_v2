@@ -18,7 +18,8 @@ warnings.filterwarnings("ignore", category=UserWarning, module="pygame.pkgdata")
 from classes.display_v1 import Display
 from classes.sound_v3 import Sound
 from json_manipulator import save_json, load_json
-from own_print import printLog
+#from own_print import printLog
+from logPrinter.logPrinter import printLog
 
 def find_matching_indexes(sounds:list[str], query:str) -> list:
     """
