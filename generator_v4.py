@@ -813,10 +813,13 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
     printLog("log", "Finished generating playables.")
 
 if __name__=="__main__":
-    printLog("log","Running generator version 4.")
+    from logPrinter.logPrinter import Logger
+    from constants import IGNORE_LOG_TYPES
+    logger=Logger(IGNORE_LOG_TYPES)
+    logger.printLog("log","Running generator version 4.")
     import subprocess
     import sys
-    printLog("log","Newer version available. Switching to generator v5.")
+    logger.printLog("log","Newer version available. Switching to generator v5.")
     ROOTPATH = Path(__file__).resolve().parent
     NEXT=ROOTPATH/"generator_v5.py"
     subprocess.Popen([sys.executable, NEXT],start_new_session=True)

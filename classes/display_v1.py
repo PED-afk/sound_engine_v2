@@ -3,7 +3,6 @@
 
 import pygame
 from pygame.locals import *
-#from own_print import printLog
 
 class Display:
     def __init__(self,size:list[int]=[800,600],frame:bool=False,sizable:bool=False,name:str="EMPTY",screenDef:dict={"BG":(10,10,10),"LC":(255,255,255),"CR":((0,0,0),(255,255,255))}):

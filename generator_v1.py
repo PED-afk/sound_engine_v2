@@ -608,9 +608,11 @@ def main(lang:str,justNew:bool=True):
 
 
 if __name__ == "__main__":
-    from own_print import printLog
-    printLog("log","Running generator version 1.")
-    printLog("log","Newer version available. Switching to generator v2.")
+    from logPrinter.logPrinter import Logger
+    from constants import IGNORE_LOG_TYPES
+    logger=Logger(IGNORE_LOG_TYPES)
+    logger.printLog("log","Running generator version 1.")
+    logger.printLog("log","Newer version available. Switching to generator v2.")
     ROOTPATH = Path(__file__).resolve().parent
     NEXT=ROOTPATH / "generator_v2.py"
     subprocess.Popen([sys.executable, NEXT],start_new_session=True)

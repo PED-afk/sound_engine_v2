@@ -18,8 +18,7 @@ warnings.filterwarnings("ignore", category=UserWarning, module="pygame.pkgdata")
 from classes.display_v1 import Display
 from classes.sound_v3 import Sound
 from json_manipulator import save_json, load_json
-#from own_print import printLog
-from logPrinter.logPrinter import printLog
+from logPrinter.logPrinter import Logger
 
 def find_matching_indexes(sounds:list[str], query:str) -> list:
     """
@@ -107,6 +106,7 @@ for i in PRESETS:
 PRESETS.update({0:{"NAME":"","SOUNDS":tuple(a)}})
 
 def main():
+    logger=Logger([])
     def presetManip(id:int):
         nonlocal activePreset, subtitles
         if activePreset!=0:
@@ -141,9 +141,9 @@ def main():
         dots="."*(cc%3+1)
         if c%m==0:
             cc+=1
-        printLog("log",f"Loading sounds{dots}",end="\r")
+        logger.printLog("log",f"Loading sounds{dots}",end="\r")
         c+=1
-    printLog("log","Sounds loaded!")
+    logger.printLog("log","Sounds loaded!")
     del c
     del cc
     del m
@@ -152,15 +152,21 @@ def main():
     del soundPaths
 
     SoundE.listAudioDevices()
-    printLog("input","Choose a device to use for the quick listen feature. (the number of the device; leave empty to use system default): ",end="")
+    logger.printLog("input","Choose a device to use for the quick listen feature. (the number of the device; leave empty to use system default): ",end="")
     temp=input("")
     SoundE.testDevice=(int(temp) if (temp!="" and temp.isnumeric()) else None)
     SoundE.testDevice=25
-    printLog("input","Choose a device to use for normal sound playing (the number of the device; leave empty to use system default): ",end="")
+    logger.printLog("input","Choose a device to use for normal sound playing (the number of the device; leave empty to use system default): ",end="")
     temp=input("")
     SoundE.output_device=(int(temp) if (temp!="" and temp.isnumeric()) else None)
     del temp
     rShiftLock=False
+    scrollHeld={
+        "UP":False,
+        "DOWN":False
+    }
+    HELD_INTERVAL=0.1
+    HELD_LAST_UPDATE=time.time()
     
     typedStr=""
 
@@ -196,10 +202,14 @@ def main():
         for e in events:
             if e.type==pygame.KEYDOWN:
                 if e.key==pygame.K_UP: #scroll up
+                    HELD_LAST_UPDATE=time.time()
+                    scrollHeld["UP"]=True
                     selectedIndex+=1
                     if selectedIndex>len(matched)-1:
                         selectedIndex=0
-                if e.key==pygame.K_DOWN: #scroll down
+                elif e.key==pygame.K_DOWN: #scroll down
+                    HELD_LAST_UPDATE=time.time()
+                    scrollHeld["DOWN"]=True
                     selectedIndex-=1
                     if selectedIndex<0:
                         selectedIndex=len(matched)-1
@@ -248,6 +258,21 @@ def main():
             elif e.type==pygame.KEYUP:
                 if e.key==pygame.K_RSHIFT:
                     rShiftLock=False
+                elif e.key==pygame.K_UP:
+                    scrollHeld["UP"]=False
+                elif e.key==pygame.K_DOWN:
+                    scrollHeld["DOWN"]=False
+        if scrollHeld["UP"] and time.time()>=HELD_LAST_UPDATE+HELD_INTERVAL:
+            HELD_LAST_UPDATE=time.time()
+            selectedIndex+=1
+            if selectedIndex>len(matched)-1:
+                selectedIndex=0
+        elif scrollHeld["DOWN"] and time.time()>=HELD_LAST_UPDATE+HELD_INTERVAL:
+            HELD_LAST_UPDATE=time.time()
+            scrollHeld["DOWN"]=True
+            selectedIndex-=1
+            if selectedIndex<0:
+                selectedIndex=len(matched)-1
 
     while True:
         if time.time()%UPDATE_INTERVAL<UPDATE_INTERVAL_ERROR:
