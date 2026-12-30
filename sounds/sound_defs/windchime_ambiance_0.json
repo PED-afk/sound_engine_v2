@@ -1,0 +1,18 @@
+{
+    "NAME": "amb_wind_chime_0",
+    "SUBTITLE": "**",
+    "SOUNDS": [
+        {
+            "PATH":"sounds\\UNI\\ambiance\\wind_chime\\",
+            "TIMES":100,
+            "WAIT":"r600;3600",
+            "WAIT_BEFORE":4,
+            "VOLUME":1
+        }
+    ],
+    "DIST":50,
+    "SPEED": 73,
+    "WAIT_BEFORE_MOVE":0.0,
+    "VOLUME":1,
+    "MAX_DUR":36000
+}
