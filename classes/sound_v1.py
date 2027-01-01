@@ -5,9 +5,7 @@ import numpy as np
 import threading
 
 
-from logPrinter.logPrinter import Logger
-from constants import IGNORE_LOG_TYPES
-logger=Logger(IGNORE_LOG_TYPES)
+from logPrinter import printLog
 
 
 class Sound:
@@ -44,9 +42,9 @@ class Sound:
             dots="."*(cc%3+1)
             if c%m==0:
                 cc+=1
-            logger.printLog("log",f"Caching sounds{dots}",end="\r")
+            printLog("log",f"Caching sounds{dots}",end="\r")
         c+=1
-        logger.printLog("log","Sounds cached!")
+        printLog("log","Sounds cached!")
             
     def _downmix(self, audio, channels):
         """

@@ -5,9 +5,7 @@ import threading
 import numpy as np
 
 
-from logPrinter.logPrinter import Logger
-from constants import IGNORE_LOG_TYPES
-logger=Logger(IGNORE_LOG_TYPES)
+from logPrinter import printLog
 
 
 class Sound:
@@ -45,13 +43,13 @@ class Sound:
             if c % m==0:
                 cc+=1
 
-            logger.printLog("log", f"Caching sound metadata{dots}", end="\r")
+            printLog("log", f"Caching sound metadata{dots}", end="\r")
             c+=1
-        logger.printLog("log", "Sound metadata cached!")
+        printLog("log", "Sound metadata cached!")
 
     
     def play(self, sound_name: str, device=None):
-        logger.printLog("log",f"Playing sound {sound_name}")
+        printLog("log",f"Playing sound {sound_name}")
         if sound_name not in self.sounds:
             raise ValueError(f"Unknown sound: {sound_name}")
 
@@ -72,8 +70,8 @@ class Sound:
                 dtype="float32",
                 device=selected_device
             )
-            logger.printLog("info",stream.device)
-            logger.printLog("info",type(stream.device))
+            printLog("info",stream.device)
+            printLog("info",type(stream.device))
             stream.start()
             self.active_streams.setdefault(sound_name, []).append(stream)
 
@@ -100,9 +98,9 @@ class Sound:
                             audio=np.ascontiguousarray(audio, dtype=np.float32)
                             stream.write(audio)
                 except sd.PortAudioError as e:
-                    logger.printLog("error",f"PortAudioError: {e}")
+                    printLog("error",f"PortAudioError: {e}")
                 except Exception as e:
-                    logger.printLog("error",f"Error playing sound '{sound_name}': {e}")
+                    printLog("error",f"Error playing sound '{sound_name}': {e}")
                 finally:
                     self.__stoped.append(sound_name)
                     with self.lock:
@@ -147,7 +145,7 @@ class Sound:
         devices=sd.query_devices()
         for i, device in enumerate(devices):
             if device["max_output_channels"]>0:
-                logger.printLog("info",f"[{i}] {device['name']} (output channels: {device['max_output_channels']})")
+                printLog("info",f"[{i}] {device['name']} (output channels: {device['max_output_channels']})")
 
     def getStopedSounds(self) -> list[str]:
         temp=self.__stoped

@@ -19,9 +19,7 @@ import soundfile as sf
 from scipy.signal import resample_poly
 
 from classes.display_v1 import Display
-from logPrinter.logPrinter import Logger
-from constants import IGNORE_LOG_TYPES
-logger=Logger(IGNORE_LOG_TYPES)
+from logPrinter import printLog
 
 
 ROOTPATH=Path(__file__).resolve().parent
@@ -359,7 +357,7 @@ def _parse_wait(wait_value, definition_name):
     """Parse a fixed wait or a random wait expressed as 'rMIN;MAX'."""
     if isinstance(wait_value, str):
         if not wait_value.startswith("r"):
-            logger.printLog("warning",f"Random wait is a string but is not formatted correctly in {definition_name}. Defaulting to 0.0.")
+            printLog("warning",f"Random wait is a string but is not formatted correctly in {definition_name}. Defaulting to 0.0.")
             return 0.0
 
         try:
@@ -369,11 +367,11 @@ def _parse_wait(wait_value, definition_name):
             lower=float(limits[0])
             upper=float(limits[1])
             if lower > upper:
-                logger.printLog("warning",f"Random wait lower limit is bigger than upper limit in {definition_name}. Defaulting to lower limit.")
+                printLog("warning",f"Random wait lower limit is bigger than upper limit in {definition_name}. Defaulting to lower limit.")
                 return lower
             return ("random", lower, upper)
         except (TypeError, ValueError):
-            logger.printLog("warning",f"Invalid random wait in {definition_name}. Defaulting to 0.0.")
+            printLog("warning",f"Invalid random wait in {definition_name}. Defaulting to 0.0.")
             return 0.0
 
     return max(0.0, float(wait_value))
@@ -389,7 +387,7 @@ def generate_sound(definition_path: Path, lang: str="eng"):
         actives["OC"].update({definition_path.name: 0.0})
 
     try:
-        logger.printLog("debug", f"Started generating {definition_path}")
+        printLog("debug", f"Started generating {definition_path}")
 
         with open(definition_path, "r", encoding="utf-8") as file:
             definition=json.load(file)
@@ -445,7 +443,7 @@ def generate_sound(definition_path: Path, lang: str="eng"):
             choices=get_audio_choices(source_path)
 
             if not choices:
-                logger.printLog("warning",f"Missing audio file or empty folder in sound {definition_path.name}: {source_path}")
+                printLog("warning",f"Missing audio file or empty folder in sound {definition_path.name}: {source_path}")
                 continue
 
             fade=sound.get("FADE") or {}
@@ -478,7 +476,7 @@ def generate_sound(definition_path: Path, lang: str="eng"):
             actives["OC"][definition_path.name]=0.3
 
         if not loaded_sounds:
-            logger.printLog("error", f"No valid sounds in {definition_path.name}")
+            printLog("error", f"No valid sounds in {definition_path.name}")
             return
 
         scheduled=[]
@@ -509,7 +507,7 @@ def generate_sound(definition_path: Path, lang: str="eng"):
                         audio=load_audio(selected_path)
                         audio_cache[selected_path]=audio
                 except Exception as exc:
-                    logger.printLog("error", f"Could not load {selected_path}: {exc}")
+                    printLog("error", f"Could not load {selected_path}: {exc}")
                     continue
 
                 sound_duration=len(audio)/SAMPLE_RATE
@@ -536,7 +534,7 @@ def generate_sound(definition_path: Path, lang: str="eng"):
             actives["OC"][definition_path.name]=0.4
 
         if total_duration <= 0.0:
-            logger.printLog("warning", f"Empty sound: {name}")
+            printLog("warning", f"Empty sound: {name}")
             return
 
         total_frames=int(math.ceil(total_duration*SAMPLE_RATE))
@@ -558,9 +556,9 @@ def generate_sound(definition_path: Path, lang: str="eng"):
                     speed,
                     movement_delay,
                 )
-                logger.printLog("warn_low", f"{name} did not reach end point:")
-                logger.printLog("info_ext", f"Stopped at: {stopped_at.tolist()}")
-                logger.printLog("info_ext", f"Should have ended at: {end}")
+                printLog("warn_low", f"{name} did not reach end point:")
+                printLog("info_ext", f"Stopped at: {stopped_at.tolist()}")
+                printLog("info_ext", f"Should have ended at: {end}")
 
         channels=get_output_channels()
         channel_count=len(channels)
@@ -695,9 +693,9 @@ def generate_sound(definition_path: Path, lang: str="eng"):
         with actives_lock:
             actives["OC"][definition_path.name]=0.9
 
-        logger.printLog("info", f"{name} completed.")
-        logger.printLog("info_ext", f"Saved to: {output_path}")
-        logger.printLog("info_ext", f"Duration: {total_duration:.2f}s")
+        printLog("info", f"{name} completed.")
+        printLog("info_ext", f"Saved to: {output_path}")
+        printLog("info_ext", f"Duration: {total_duration:.2f}s")
 
         with actives_lock:
             actives["OC"][definition_path.name]=1.0
@@ -715,7 +713,7 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
     PLAYABLES_DIR.mkdir(parents=True, exist_ok=True)
 
     if not DEFINITIONS_DIR.exists():
-        logger.printLog("error", f"Folder not found: {DEFINITIONS_DIR}")
+        printLog("error", f"Folder not found: {DEFINITIONS_DIR}")
         return
 
     definition_files=[]
@@ -726,11 +724,11 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
         definition_files.extend(sorted(REDEFINITIONS_DIR.glob("*.json")))
 
     sound_definition_count=len(definition_files)
-    logger.printLog("info", f"Found {sound_definition_count} sound definitions.")
-    logger.printLog("info", f"CPU count: {os.cpu_count()}")
+    printLog("info", f"Found {sound_definition_count} sound definitions.")
+    printLog("info", f"CPU count: {os.cpu_count()}")
 
     max_workers_input=10
-    logger.printLog("input", "Used CPU count (int): ", end="")
+    printLog("input", "Used CPU count (int): ", end="")
     entered_workers=input("").strip()
     if entered_workers:
         max_workers_input=int(entered_workers)
@@ -752,10 +750,10 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
     max_workers=min(cpu_count,max_workers_input,len(definition_files),)
 
     if max_workers <= 0:
-        logger.printLog("info","No sound definitions found or max_worker is set incorrectly.")
+        printLog("info","No sound definitions found or max_worker is set incorrectly.")
         return
 
-    logger.printLog("info", f"Generating with {max_workers} threads...\n")
+    printLog("info", f"Generating with {max_workers} threads...\n")
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures={executor.submit(generate_sound, path, lang): path for path in definition_files}
@@ -769,9 +767,9 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
                 definition_path=futures[future]
                 try:
                     future.result()
-                    logger.printLog("log", f"Finished {definition_path.name}")
+                    printLog("log", f"Finished {definition_path.name}")
                 except Exception as exc:
-                    logger.printLog("error", f"{definition_path.name}: {exc}")
+                    printLog("error", f"{definition_path.name}: {exc}")
                     import traceback
                     traceback.print_exc()
 
@@ -792,19 +790,19 @@ def main(lang: str, genWhat: list[bool]=[True, True]):
             if pending and sleep_time > 0:
                 time.sleep(sleep_time)
 
-    logger.printLog("log", "Finished generating playables.")
+    printLog("log", "Finished generating playables.")
 
 
 
 if __name__=="__main__":
     CUR_GEN_VERSION=5
-    logger.printLog("log", f"Running generator version {CUR_GEN_VERSION}.")
+    printLog("log", f"Running generator version {CUR_GEN_VERSION}.")
     
     doEng=True
     genThis=[True,True]
-    logger.printLog("input","Gen new sound definitions (Y/n): ",end="")
+    printLog("input","Gen new sound definitions (Y/n): ",end="")
     genThis[0]=(True if input("").lower()[0]=="y" else False)
-    logger.printLog("input","Gen old sound definitions (Y/n): ",end="")
+    printLog("input","Gen old sound definitions (Y/n): ",end="")
     genThis[1]=(True if input("").lower()[0]=="y" else False)
 
     actives={"OC": {}}
@@ -831,6 +829,6 @@ if __name__=="__main__":
         time_unit="h"
 
     print()
-    logger.printLog("log2",f"\nGeneration time: {display_time} {time_unit}\n")
-    logger.printLog("input","Done. Please confirm.",end="")
+    printLog("log2",f"\nGeneration time: {display_time} {time_unit}\n")
+    printLog("input","Done. Please confirm.",end="")
     input("")

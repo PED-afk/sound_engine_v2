@@ -20,8 +20,8 @@ warnings.filterwarnings("ignore", category=UserWarning, module="pygame.pkgdata")
 import subprocess
 import sys
 
-from own_print import printLog
-from classes.display import Display
+from logPrinter import printLog
+from classes.display_v1 import Display
 
 
 # ============================================================

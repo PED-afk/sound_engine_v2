@@ -16,7 +16,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 
-from own_print import printLog
+from logPrinter import printLog
 from classes.display_v1 import Display
 
 
@@ -816,10 +816,10 @@ if __name__=="__main__":
     from logPrinter.logPrinter import Logger
     from constants import IGNORE_LOG_TYPES
     logger=Logger(IGNORE_LOG_TYPES)
-    logger.printLog("log","Running generator version 4.")
+    printLog("log","Running generator version 4.")
     import subprocess
     import sys
-    logger.printLog("log","Newer version available. Switching to generator v5.")
+    printLog("log","Newer version available. Switching to generator v5.")
     ROOTPATH = Path(__file__).resolve().parent
     NEXT=ROOTPATH/"generator_v5.py"
     subprocess.Popen([sys.executable, NEXT],start_new_session=True)

@@ -6,9 +6,7 @@ import numpy as np
 import threading
 
 
-from logPrinter.logPrinter import Logger
-from constants import IGNORE_LOG_TYPES
-logger=Logger(IGNORE_LOG_TYPES)
+from logPrinter import printLog
 
 
 class Sound:
@@ -45,9 +43,9 @@ class Sound:
             dots="." * (cc % 3 + 1)
             if c % m==0:
                 cc += 1
-            logger.printLog("log", f"Caching sound metadata{dots}", end="\r")
+            printLog("log", f"Caching sound metadata{dots}", end="\r")
             c += 1
-        logger.printLog("log", "Sound metadata cached!")
+        printLog("log", "Sound metadata cached!")
 
     def _downmix(self, audio, channels):
         """
@@ -110,7 +108,7 @@ class Sound:
                 except sd.PortAudioError:
                     pass
                 except Exception as e:
-                    logger.printLog("error",f"Error playing sound '{sound_name}': {e}")
+                    printLog("error",f"Error playing sound '{sound_name}': {e}")
                 finally:
                     self.__stoped.append(sound_name)
                     with self.lock:

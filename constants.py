@@ -1,1 +1,0 @@
-IGNORE_LOG_TYPES=[]

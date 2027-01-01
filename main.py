@@ -18,7 +18,7 @@ warnings.filterwarnings("ignore", category=UserWarning, module="pygame.pkgdata")
 from classes.display_v1 import Display
 from classes.sound_v3 import Sound
 from json_manipulator import save_json, load_json
-from logPrinter.logPrinter import Logger
+from logPrinter import printLog
 
 def find_matching_indexes(sounds:list[str], query:str) -> list:
     """
@@ -104,7 +104,6 @@ for i in PRESETS:
 PRESETS.update({0:{"NAME":"","SOUNDS":tuple(a)}})
 
 def main():
-    logger=Logger([])
     def presetManip(id:int):
         nonlocal activePreset, subtitles
         if activePreset!=0:
@@ -139,9 +138,9 @@ def main():
         dots="."*(cc%3+1)
         if c%m==0:
             cc+=1
-        logger.printLog("log",f"Loading sounds{dots}",end="\r")
+        printLog("log",f"Loading sounds{dots}",end="\r")
         c+=1
-    logger.printLog("log","Sounds loaded!")
+    printLog("log","Sounds loaded!")
     del c
     del cc
     del m
@@ -150,14 +149,14 @@ def main():
     del soundPaths
 
     SoundE.listAudioDevices()
-    logger.printLog("input","Choose a device to use for the quick listen feature. (the number of the device; leave empty to use system default): ",end="")
+    printLog("input","Choose a device to use for the quick listen feature. (the number of the device; leave empty to use system default): ",end="")
     temp=input("")
     SoundE.testDevice=(int(temp) if (temp!="" and temp.isnumeric()) else None)
-    logger.printLog("info",f"Selected test output device: {SoundE.testDevice}, type: {type(SoundE.testDevice)}")
-    logger.printLog("input","Choose a device to use for normal sound playing (the number of the device; leave empty to use system default): ",end="")
+    printLog("info",f"Selected test output device: {SoundE.testDevice}, type: {type(SoundE.testDevice)}")
+    printLog("input","Choose a device to use for normal sound playing (the number of the device; leave empty to use system default): ",end="")
     temp=input("")
     SoundE.output_device=(int(temp) if (temp!="" and temp.isnumeric()) else None)
-    logger.printLog("info",f"Selected output device: {SoundE.output_device}, type: {type(SoundE.output_device)}")
+    printLog("info",f"Selected output device: {SoundE.output_device}, type: {type(SoundE.output_device)}")
     del temp
     rShiftLock=False
     scrollHeld={
